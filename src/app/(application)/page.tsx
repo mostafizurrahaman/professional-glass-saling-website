@@ -15,6 +15,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import hero1 from "@/assets/hero-1.jpg";
 import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
+import Header from "@/components/Header";
+import HeroSlider from "@/components/hero-slider";
 
 const Index = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -56,67 +58,7 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section with Slider */}
-      <section className="relative h-[600px] overflow-hidden">
-        {slides.map((slide, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              index === currentSlide ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <Image
-              src={slide}
-              alt={`Slide ${index + 1}`}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" />
-          </div>
-        ))}
-
-        <div className="relative h-full container mx-auto px-4 flex items-center">
-          <div className="max-w-2xl text-white animate-slide-up">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              Premium Glass Solutions for Your Space
-            </h1>
-            <p className="text-xl mb-8 text-white/90">
-              Transform your property with expert glass installation and repair
-              services in Doha
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/get-quotation">
-                <Button
-                  size="lg"
-                  className="gradient-primary text-white border-0 hover:opacity-90"
-                >
-                  Get Free Quote <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-              <Link href="/services">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="glass-button text-white border-white/30"
-                >
-                  Our Services
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Slider Indicators */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
-          {slides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all ${
-                index === currentSlide ? "bg-white w-8" : "bg-white/50"
-              }`}
-            />
-          ))}
-        </div>
-      </section>
+      <HeroSlider />
 
       {/* Stats Section */}
       <section className="py-16 bg-card">

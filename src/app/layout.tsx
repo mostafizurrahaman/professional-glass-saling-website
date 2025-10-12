@@ -1,5 +1,7 @@
+import { cn } from "@/lib/utils";
 import "./globals.css";
 import AppLayout from "@/components/layouts/AppLayout";
+import { poppins, lexend } from "@/configs/font";
 
 export const metadata = {
   title: "Your App",
@@ -13,7 +15,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
+      <body className={cn(poppins.className, poppins.variable, "antialiased")}>
         <AppLayout>{children}</AppLayout>
       </body>
     </html>
