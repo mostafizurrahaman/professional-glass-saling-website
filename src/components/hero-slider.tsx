@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -14,7 +14,7 @@ import HeroSliderSkeleton from "./sekeletons/hero-slider";
 
 interface SlideContent {
   id: number;
-  image: any;
+  image: StaticImageData | string;
   title: string;
   description: string;
   primaryButton: {
@@ -78,6 +78,21 @@ const defaultSlides: SlideContent[] = [
       link: "/services",
     },
   },
+  {
+    id: 3,
+    image: hero3,
+    title: "Professional Installation & Support",
+    description:
+      "Trusted by homeowners and businesses. Our experienced team ensures perfect installation every time.",
+    primaryButton: {
+      text: "Contact Us Today",
+      link: "/contact",
+    },
+    secondaryButton: {
+      text: "Our Services",
+      link: "/services",
+    },
+  },
 ];
 
 const HeroSlider = ({
@@ -94,9 +109,9 @@ const HeroSlider = ({
     return () => clearInterval(timer);
   }, [slides.length, autoPlayInterval]);
 
-  if (currentSlide == 0) {
-    return <HeroSliderSkeleton />;
-  }
+  // if (currentSlide == 0) {
+  //   return <HeroSliderSkeleton />;
+  // }
 
   return (
     <section className="relative h-[600px] overflow-hidden">
@@ -113,7 +128,8 @@ const HeroSlider = ({
             className="w-full h-full object-cover"
             priority={index === 0}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" />
+          {/* <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" /> */}
+          <div className="absolute inset-0 bg-gradient-to-r from-foreground/80  dark:from-background/70 to-foreground/30 dark:to-background/30" />
         </div>
       ))}
 
@@ -164,8 +180,10 @@ const HeroSlider = ({
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full transition-all ${
-              index === currentSlide ? "bg-white w-8" : "bg-white/50"
+            className={`w-3 h-3 rounded-full cursor-pointer transition-all ${
+              index === currentSlide
+                ? "bg-primary-foreground w-8"
+                : "bg-primary-foreground/50"
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />
