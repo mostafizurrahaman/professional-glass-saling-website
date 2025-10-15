@@ -17,6 +17,7 @@ import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 import Header from "@/components/Header";
 import HeroSlider from "@/components/hero-slider";
+import { AnimatedTrustSection } from "@/components/trust-section";
 
 const Index = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -48,35 +49,13 @@ const Index = () => {
     },
   ];
 
-  const stats = [
-    { icon: Users, value: "500+", label: "Happy Clients" },
-    { icon: Award, value: "15+", label: "Years Experience" },
-    { icon: Star, value: "4.9", label: "Rating" },
-    { icon: Clock, value: "24/7", label: "Support" },
-  ];
-
   return (
     <div className="min-h-screen">
       {/* Hero Section with Slider */}
       <HeroSlider />
 
-      {/* Stats Section */}
-      <section className="py-16 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full gradient-primary mb-4">
-                  <stat.icon className="w-8 h-8 text-white" />
-                </div>
-                <div className="text-3xl font-bold text-foreground mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+      <section>
+        <AnimatedTrustSection />
       </section>
 
       {/* Featured Services */}
