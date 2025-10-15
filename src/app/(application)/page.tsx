@@ -54,9 +54,8 @@ const Index = () => {
       {/* Hero Section with Slider */}
       <HeroSlider />
 
-      <section>
-        <AnimatedTrustSection />
-      </section>
+      {/* Trusted Section */}
+      <AnimatedTrustSection />
 
       {/* Featured Services */}
       <section className="py-20">
