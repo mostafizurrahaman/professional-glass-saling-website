@@ -5,6 +5,7 @@ import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
+import IcoLogo from "@/assets/icons/ico-logo";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -27,12 +28,15 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+            {/* <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
               <span className="text-white font-bold text-xl">GS</span>
             </div>
             <span className="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
               Glass Sailing
-            </span>
+            </span> */}
+            <div className="">
+              <IcoLogo className="h-[70px]" />
+            </div>
           </Link>
 
           {/* Desktop Navigation */}

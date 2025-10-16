@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -18,9 +18,20 @@ import hero3 from "@/assets/hero-3.jpg";
 import Header from "@/components/Header";
 import HeroSlider from "@/components/hero-slider";
 import { AnimatedTrustSection } from "@/components/trust-section";
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.registerPlugin(useGSAP);
+
+import { ChildServiceCard, ParentServiceCard } from "@/components/cards";
+import CTAWithOptions from "./cta/cta-with-options";
 
 const Index = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const container = useRef<HTMLDivElement>(null);
   const slides = [hero1, hero2, hero3];
 
   useEffect(() => {
@@ -30,7 +41,78 @@ const Index = () => {
     return () => clearInterval(timer);
   }, []);
 
+  useGSAP(
+    () => {
+      const cards = gsap.utils.toArray(".service-card");
+
+      gsap.fromTo(
+        cards,
+        {
+          opacity: 0,
+          y: 80,
+          scale: 0.9,
+          filter: "blur(10px)",
+          transformOrigin: "center center",
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: "blur(0px)",
+          duration: 1,
+          stagger: {
+            amount: 0.5,
+            from: "edges",
+            grid: [3, 3], // Adjust based on your grid
+            ease: "power3.inOut",
+          },
+          ease: "expo.out",
+          scrollTrigger: {
+            trigger: ".services-wrapper",
+            start: "top 85%",
+            once: false,
+            markers: false,
+          },
+        }
+      );
+
+      // Add hover animation
+      cards.forEach((card) => {
+        gsap.to(card, {
+          scale: 1.05,
+          duration: 0.3,
+          paused: true,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: card,
+            start: "top bottom",
+            onEnter: () => gsap.to(card, { scale: 1.02, duration: 0.3 }),
+            onLeaveBack: () => gsap.to(card, { scale: 1, duration: 0.3 }),
+          },
+        });
+      });
+    },
+    { scope: ".services-wrapper" }
+  );
+
+  useEffect(() => {});
   const services = [
+    {
+      title: "Glass Installation",
+      description: "Expert installation of all types of glass",
+    },
+    {
+      title: "Shower Enclosures",
+      description: "Frameless and framed shower solutions",
+    },
+    {
+      title: "Glass Doors",
+      description: "Modern sliding and hinged glass doors",
+    },
+    {
+      title: "Window Repair",
+      description: "Fast and reliable window repair services",
+    },
     {
       title: "Glass Installation",
       description: "Expert installation of all types of glass",
@@ -67,20 +149,21 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+            ref={container}
+          >
             {services.map((service, index) => (
-              <Card
+              <ParentServiceCard
                 key={index}
-                className="glass-card hover:shadow-xl transition-shadow"
-              >
-                <CardContent className="p-6">
-                  <CheckCircle className="w-12 h-12 text-primary mb-4" />
-                  <h3 className="text-xl font-semibold mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground">{service.description}</p>
-                </CardContent>
-              </Card>
+                icon="🧱"
+                title="UPVC Works"
+                description="Premium-quality, weather-resistant, and soundproof solutions."
+                coverImage="/api/placeholder/800/400"
+                servicesCount={6}
+                addons={["Multi-Locking", "UV-Protected ", "German Hardware"]}
+                onExplore={() => console.log("Explore UPVC")}
+              />
             ))}
           </div>
 
@@ -88,7 +171,7 @@ const Index = () => {
             <Link href="/services">
               <Button
                 size="lg"
-                className="gradient-primary text-white border-0"
+                className="gradient-primary cursor-pointer text-white border-0"
               >
                 View All Services <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
@@ -96,77 +179,7 @@ const Index = () => {
           </div>
         </div>
       </section>
-
-      {/* How It Works */}
-      <section className="py-20 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">How It Works</h2>
-            <p className="text-lg text-muted-foreground">
-              Simple process, exceptional results
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            {[
-              {
-                step: "01",
-                title: "Request Quote",
-                desc: "Fill out our simple form",
-              },
-              {
-                step: "02",
-                title: "Consultation",
-                desc: "We assess your needs",
-              },
-              {
-                step: "03",
-                title: "Installation",
-                desc: "Expert installation guaranteed",
-              },
-            ].map((item, index) => (
-              <div key={index} className="text-center">
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full gradient-primary text-white text-2xl font-bold mb-4">
-                  {item.step}
-                </div>
-                <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                <p className="text-muted-foreground">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 gradient-hero">
-        <div className="container mx-auto px-4 text-center text-white">
-          <h2 className="text-4xl font-bold mb-4">
-            Ready to Transform Your Space?
-          </h2>
-          <p className="text-xl mb-8 text-white/90">
-            Get a free consultation and quote today
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/get-quotation">
-              <Button
-                size="lg"
-                className="bg-white text-primary hover:bg-white/90"
-              >
-                Get Free Quote
-              </Button>
-            </Link>
-            <Link href="/contact">
-              <Button
-                size="lg"
-                variant="outline"
-                className="glass-button text-white border-white/30"
-              >
-                Contact Us
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTAWithOptions />
     </div>
   );
 };
