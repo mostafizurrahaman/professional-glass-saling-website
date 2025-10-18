@@ -25,6 +25,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import IcoLogo from "@/assets/icons/ico-logo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -177,35 +178,7 @@ const FooterWhatsApp = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4">
           {/* Company Info - Spans 2 columns on lg */}
           <div className="footer-section lg:col-span-2 space-y-4">
-            {/* Logo */}
-            <div className="flex items-center space-x-3">
-              <div className="relative">
-                <div className="w-12 h-12 rounded-xl gradient-primary flex items-center justify-center shadow-lg">
-                  <Typography
-                    variant="Bold_H4"
-                    className="text-primary-foreground"
-                  >
-                    GS
-                  </Typography>
-                </div>
-                <Sparkles className="absolute -top-1 -right-1 w-4 h-4 text-primary animate-pulse" />
-              </div>
-              <div>
-                <Typography
-                  variant="Bold_H4"
-                  className="bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent"
-                >
-                  Glass Sailing
-                </Typography>
-                <Typography
-                  variant="Regular_H7"
-                  className="text-muted-foreground"
-                >
-                  Transforming Spaces Since 2014
-                </Typography>
-              </div>
-            </div>
-
+            <IcoLogo />
             {/* Tagline */}
             <Typography
               variant="Regular_H6"
@@ -347,31 +320,6 @@ const FooterWhatsApp = () => {
                 </Typography>
               </li>
             </ul>
-          </div>
-        </div>
-
-        {/* Map Section */}
-        <div className="footer-section mt-12 rounded-xl overflow-hidden border border-border">
-          <div className="relative h-64 bg-muted">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115776.71566917506!2d51.424935!3d25.2854473!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45c534ffdce5fb%3A0x44d9319f78cfd4b1!2sDoha%2C%20Qatar!5e0!3m2!1sen!2s!4v1234567890"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="opacity-90"
-            />
-            <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-sm rounded-lg px-3 py-2 shadow-lg">
-              <Typography
-                variant="SemiBold_H6"
-                className="flex items-center gap-2"
-              >
-                <MapPin className="w-4 h-4 text-primary" />
-                Find Us Here
-              </Typography>
-            </div>
           </div>
         </div>
 

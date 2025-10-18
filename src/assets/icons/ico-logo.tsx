@@ -1,6 +1,6 @@
 import * as React from "react";
 import { SVGProps } from "react";
-const SVGComponent = (props: SVGProps<SVGSVGElement>) => (
+const IcoLogo = (props: SVGProps<SVGSVGElement>) => (
   <svg
     id="Layer_1"
     xmlns="http://www.w3.org/2000/svg"
@@ -216,4 +216,4 @@ const SVGComponent = (props: SVGProps<SVGSVGElement>) => (
     </g>
   </svg>
 );
-export default SVGComponent;
+export default IcoLogo;

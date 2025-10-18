@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Typography } from "@/components/typography";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 

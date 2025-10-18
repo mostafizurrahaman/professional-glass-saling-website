@@ -264,3 +264,35 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Testimonials Swiper Custom Styles */
+.testimonials-swiper {
+  @apply w-full;
+}
+
+.testimonials-swiper .swiper-pagination {
+  @apply bottom-0;
+}
+
+.testimonials-swiper .swiper-pagination-bullet {
+  @apply w-3 h-3 bg-foreground opacity-100 transition-all duration-300;
+}
+
+.testimonials-swiper .swiper-pagination-bullet-active {
+  @apply w-10 bg-primary rounded-full;
+}
+
+.testimonials-swiper .swiper-pagination-bullet:hover {
+  @apply bg-primary/50 scale-110;
+}
+
+/* Grid pattern background */
+.bg-grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      hsl(var(--border)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+  background-size: 40px 40px;
+}

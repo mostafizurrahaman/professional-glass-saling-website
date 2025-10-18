@@ -154,7 +154,7 @@ const CTAWithOptions = () => {
                 key={index}
                 className={cn(
                   "contact-card group cursor-pointer",
-                  "bg-gradient-to-br backdrop-blur-sm",
+                  "bg-background  backdrop-blur-sm",
                   "border-background/20 hover:border-background/40",
                   "transition-all duration-300 hover:shadow-xl",
                   card.color
@@ -162,18 +162,18 @@ const CTAWithOptions = () => {
                 onClick={() => window.open(card.action, "_blank")}
               >
                 <div className="p-6 text-center">
-                  <div className="inline-flex p-3 rounded-full bg-background/50 mb-3 group-hover:scale-110 transition-transform">
-                    <card.icon className="w-6 h-6 text-primary-foreground" />
+                  <div className="inline-flex p-3 rounded-full bg-primary/50 mb-3 group-hover:scale-110 transition-transform">
+                    <card.icon className="w-6 h-6 text-foreground" />
                   </div>
                   <Typography
                     variant="SemiBold_H5"
-                    className="mb-1 text-primary-foreground"
+                    className="mb-1 text-foreground"
                   >
                     {card.title}
                   </Typography>
                   <Typography
                     variant="Regular_H6"
-                    className="text-primary-foreground/80"
+                    className="text-foreground/80"
                   >
                     {card.content}
                   </Typography>
