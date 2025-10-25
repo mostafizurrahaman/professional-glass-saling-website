@@ -127,7 +127,9 @@ export const Typography: FC<TypographyProps> = ({
           WebkitBoxOrient: "vertical",
           overflow: "hidden",
         }
-      : {};
+      : {
+        
+      };
 
   const router = useRouter();
 

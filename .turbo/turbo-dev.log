@@ -1,0 +1,60 @@
+
+> glass-saling@0.1.0 dev
+> next dev --turbopack
+
+   ▲ Next.js 15.5.4 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.101:3000
+
+ ✓ Starting...
+ ✓ Ready in 5.9s
+ ○ Compiling / ...
+ ✓ Compiled / in 4s
+ ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+    at Index (src\app\(application)\page.tsx:46:10)
+  44 |   }, []);
+  45 |
+> 46 |   useGSAP(
+     |          ^
+  47 |     () => {
+  48 |       const cards = gsap.utils.toArray(".service-card");
+  49 | {
+  digest: '873970803'
+}
+ GET / 500 in 4596ms
+ ○ Compiling /_not-found/page ...
+ ✓ Compiled /_not-found/page in 540ms
+ GET /avatars/michael.jpg 404 in 664ms
+ ⨯ The requested resource isn't a valid image for /avatars/michael.jpg received null
+ GET /avatars/sarah.jpg 404 in 2147ms
+ ⨯ The requested resource isn't a valid image for /avatars/sarah.jpg received null
+ GET /avatars/emily.jpg 404 in 1700ms
+ ⨯ The requested resource isn't a valid image for /avatars/emily.jpg received null
+ GET /avatars/david.jpg 404 in 130ms
+ ⨯ The requested resource isn't a valid image for /avatars/david.jpg received null
+ GET /avatars/lisa.jpg 404 in 182ms
+ ⨯ The requested resource isn't a valid image for /avatars/lisa.jpg received null
+ GET /avatars/james.jpg 404 in 245ms
+ ⨯ The requested resource isn't a valid image for /avatars/james.jpg received null
+ ○ Compiling /about-us ...
+ ✓ Compiled /about-us in 2.7s
+ GET /gallery 200 in 1325ms
+ GET /contact 404 in 701ms
+ GET /about-us 200 in 3314ms
+ GET /services 200 in 2405ms
+ GET /contact 404 in 164ms
+ ✓ Compiled /favicon.ico in 404ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 758ms
+ GET / 200 in 64ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 266ms
+ GET /avatars/sarah.jpg 404 in 239ms
+ ⨯ The requested resource isn't a valid image for /avatars/sarah.jpg received null
+ GET /avatars/emily.jpg 404 in 440ms
+ ⨯ The requested resource isn't a valid image for /avatars/emily.jpg received null
+ GET /avatars/lisa.jpg 404 in 446ms
+ ⨯ The requested resource isn't a valid image for /avatars/lisa.jpg received null
+ GET /avatars/michael.jpg 404 in 544ms
+ ⨯ The requested resource isn't a valid image for /avatars/michael.jpg received null
+ GET /avatars/david.jpg 404 in 643ms
+ ⨯ The requested resource isn't a valid image for /avatars/david.jpg received null
+ GET /avatars/james.jpg 404 in 180ms
