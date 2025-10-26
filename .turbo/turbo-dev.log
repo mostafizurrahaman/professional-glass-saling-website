@@ -5,17 +5,12 @@
    ▲ Next.js 15.5.4 (Turbopack)
    - Local:        http://localhost:3000
    - Network:      http://192.168.0.105:3000
+   - Environments: .env.local
 
  ✓ Starting...
- ✓ Ready in 7.6s
- ○ Compiling /_not-found/page ...
- ✓ Compiled /_not-found/page in 5.9s
- GET /testimonials?pageSize=2&page=2 404 in 6699ms
- ✓ Compiled /favicon.ico in 299ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 631ms
+ ✓ Ready in 6.4s
  ○ Compiling / ...
- ✓ Compiled / in 685ms
- GET / 200 in 772ms
+ ✓ Compiled / in 6s
  ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
     at Index (src\app\(application)\page.tsx:46:10)
   44 |   }, []);
@@ -25,81 +20,41 @@
   47 |     () => {
   48 |       const cards = gsap.utils.toArray(".service-card");
   49 | {
-  digest: '873970803'
+  digest: '2978251754'
 }
- GET / 500 in 733ms
- ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at Index (src\app\(application)\page.tsx:46:10)
-  44 |   }, []);
-  45 |
-> 46 |   useGSAP(
-     |          ^
-  47 |     () => {
-  48 |       const cards = gsap.utils.toArray(".service-card");
-  49 | {
-  digest: '873970803'
-}
- GET / 500 in 130ms
- GET /contact 404 in 96ms
- GET /contact 404 in 113ms
- ○ Compiling /about-us ...
- ✓ Compiled /about-us in 1426ms
- GET /about-us 200 in 1505ms
- GET /about-us 200 in 69ms
- GET / 200 in 59ms
- GET /avatars/sarah.jpg 404 in 179ms
- ⨯ The requested resource isn't a valid image for /avatars/sarah.jpg received null
- GET /avatars/emily.jpg 404 in 955ms
- ⨯ The requested resource isn't a valid image for /avatars/emily.jpg received null
- GET /avatars/michael.jpg 404 in 1082ms
- ⨯ The requested resource isn't a valid image for /avatars/michael.jpg received null
- GET /avatars/lisa.jpg 404 in 1087ms
- ⨯ The requested resource isn't a valid image for /avatars/lisa.jpg received null
- GET /avatars/david.jpg 404 in 1191ms
- ⨯ The requested resource isn't a valid image for /avatars/david.jpg received null
- GET /avatars/james.jpg 404 in 150ms
- ⨯ The requested resource isn't a valid image for /avatars/james.jpg received null
- ✓ Compiled /services in 343ms
- GET /services 200 in 433ms
- GET /about-us 200 in 81ms
- GET / 200 in 55ms
- GET /about-us 200 in 67ms
- GET /services 200 in 86ms
- ✓ Compiled /gallery in 292ms
- GET /gallery 200 in 346ms
- GET /contact 404 in 49ms
- GET /contact 404 in 119ms
- GET /about-us 200 in 81ms
- GET /gallery 200 in 53ms
- GET /about-us 200 in 90ms
- GET / 200 in 54ms
- GET /about-us 200 in 75ms
+ GET / 500 in 6736ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 1011ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 1370ms
+ GET /favicon.ico 200 in 777ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 269ms
+ ✓ Compiled /services in 277ms
+ GET /services 200 in 384ms
  GET /services 200 in 85ms
- GET /gallery 200 in 56ms
- GET /contact 404 in 48ms
- GET /contact 404 in 121ms
- GET / 200 in 54ms
- GET /avatars/michael.jpg 404 in 234ms
- ⨯ The requested resource isn't a valid image for /avatars/michael.jpg received null
- GET /avatars/emily.jpg 404 in 467ms
+ ✓ Compiled /_not-found/page in 345ms
+ GET /avatars/lisa.jpg 404 in 501ms
+ ⨯ The requested resource isn't a valid image for /avatars/lisa.jpg received null
+ GET /avatars/emily.jpg 404 in 653ms
  ⨯ The requested resource isn't a valid image for /avatars/emily.jpg received null
- GET /avatars/sarah.jpg 404 in 477ms
- ⨯ The requested resource isn't a valid image for /avatars/sarah.jpg received null
- GET /avatars/lisa.jpg 404 in 652ms
- ⨯ The requested resource isn't a valid image for /avatars/lisa.jpg received null
- GET /avatars/david.jpg 404 in 660ms
- ⨯ The requested resource isn't a valid image for /avatars/david.jpg received null
- GET /avatars/james.jpg 404 in 138ms
- ⨯ The requested resource isn't a valid image for /avatars/james.jpg received null
- GET /get-quotation 404 in 54ms
- GET /get-quotation 404 in 123ms
- GET / 200 in 54ms
- GET /avatars/sarah.jpg 404 in 220ms
- ⨯ The requested resource isn't a valid image for /avatars/sarah.jpg received null
- GET /avatars/david.jpg 404 in 313ms
- ⨯ The requested resource isn't a valid image for /avatars/david.jpg received null
- GET /avatars/lisa.jpg 404 in 618ms
- GET /avatars/michael.jpg 404 in 625ms
- ⨯ The requested resource isn't a valid image for /avatars/lisa.jpg received null
+ GET /avatars/michael.jpg 404 in 663ms
  ⨯ The requested resource isn't a valid image for /avatars/michael.jpg received null
- GET /avatars/emily.jpg 404 in 631ms
+ GET /avatars/david.jpg 404 in 730ms
+ ⨯ The requested resource isn't a valid image for /avatars/david.jpg received null
+ GET /avatars/james.jpg 404 in 791ms
+ ⨯ The requested resource isn't a valid image for /avatars/james.jpg received null
+ ✓ Compiled in 86ms
+ ✓ Compiled in 73ms
+ ✓ Compiled in 71ms
+ ✓ Compiled in 81ms
+ ✓ Compiled in 66ms
+ ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+    at Index (src\app\(application)\page.tsx:46:10)
+  44 |   }, []);
+  45 |
+> 46 |   useGSAP(
+     |          ^
+  47 |     () => {
+  48 |       const cards = gsap.utils.toArray(".service-card");
+  49 | {
+  digest: '1136843820'
+}

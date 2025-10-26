@@ -97,7 +97,6 @@ const Index = () => {
     { scope: ".services-wrapper" }
   );
 
-  useEffect(() => {});
   const services = [
     {
       title: "Glass Installation",

@@ -4,19 +4,18 @@ import Image, { StaticImageData } from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-import hero1 from "@/assets/hero-1.jpg";
-import hero2 from "@/assets/hero-2.jpg";
-import hero3 from "@/assets/hero-3.jpg";
 import PrimaryButton from "./buttons/primary-button";
 import { Typography } from "./typography";
 import SecondaryButton from "./buttons/secondary-button";
 import HeroSliderSkeleton from "./sekeletons/hero-slider";
+import { useSliders } from "@/hooks";
+import { Slider, getImageUrl, getButtonUrl } from "@/api";
 
 interface SlideContent {
-  id: number;
+  id: number | string;
   image: StaticImageData | string;
   title: string;
-  description: string;
+  subtitle: string;
   primaryButton: {
     text: string;
     link: string;
@@ -32,102 +31,88 @@ interface HeroSliderProps {
   autoPlayInterval?: number;
 }
 
-const defaultSlides: SlideContent[] = [
-  {
-    id: 1,
-    image: hero1,
-    title: "Transform Your Space with Premium Glass",
-    description:
-      "From modern glass doors to heavy-duty aluminium frames — we deliver quality craftsmanship built to last.",
-    primaryButton: {
-      text: "Get Free Measurement",
-      link: "/get-quotation",
-    },
-    secondaryButton: {
-      text: "See Our Projects",
-      link: "/services",
-    },
-  },
-  {
-    id: 2,
-    image: hero2,
-    title: "Custom Glass Solutions for Every Need",
-    description:
-      "Expert installation of shower enclosures, partitions, and decorative glass that combines beauty with functionality.",
-    primaryButton: {
-      text: "Explore Solutions",
-      link: "/services",
-    },
-    secondaryButton: {
-      text: "View Gallery",
-      link: "/gallery",
-    },
-  },
-  {
-    id: 3,
-    image: hero3,
-    title: "Professional Installation & Support",
-    description:
-      "Trusted by homeowners and businesses. Our experienced team ensures perfect installation every time.",
-    primaryButton: {
-      text: "Contact Us Today",
-      link: "/contact",
-    },
-    secondaryButton: {
-      text: "Our Services",
-      link: "/services",
-    },
-  },
-  {
-    id: 3,
-    image: hero3,
-    title: "Professional Installation & Support",
-    description:
-      "Trusted by homeowners and businesses. Our experienced team ensures perfect installation every time.",
-    primaryButton: {
-      text: "Contact Us Today",
-      link: "/contact",
-    },
-    secondaryButton: {
-      text: "Our Services",
-      link: "/services",
-    },
-  },
-];
+const defaultSlides: SlideContent[] = [];
 
 const HeroSlider = ({
   slides = defaultSlides,
   autoPlayInterval = 5000,
 }: HeroSliderProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const {
+    data: apiSlides = [],
+    isLoading,
+    error,
+  } = useSliders({
+    page: 1,
+    limit: 10,
+    sortBy: "orderNumber",
+    sortOrder: "asc",
+    isActive: true,
+  });
   const router = useRouter();
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, autoPlayInterval);
-    return () => clearInterval(timer);
-  }, [slides.length, autoPlayInterval]);
+  // Convert API sliders to SlideContent format
+  const convertApiSlideToSlideContent = (slider: Slider): SlideContent => {
+    return {
+      id: slider.id,
+      image: getImageUrl(slider.image),
+      title: slider.title,
+      subtitle: slider.subtitle || slider.description || "", // Use description as fallback
+      primaryButton: {
+        text: slider.buttonText || "Get Started",
+        link: getButtonUrl(slider),
+      },
+      secondaryButton: {
+        text: "Get Our Services",
+        link: "/services",
+      },
+    };
+  };
 
-  // if (currentSlide == 0) {
-  //   return <HeroSliderSkeleton />;
-  // }
+  // Use API slides if available, otherwise fallback to default slides
+  const activeSlides =
+    apiSlides.length > 0
+      ? apiSlides.map(convertApiSlideToSlideContent)
+      : slides;
+
+  useEffect(() => {
+    if (activeSlides.length > 0) {
+      const timer = setInterval(() => {
+        setCurrentSlide((prev) => (prev + 1) % activeSlides.length);
+      }, autoPlayInterval);
+      return () => clearInterval(timer);
+    }
+  }, [activeSlides.length, autoPlayInterval]);
+
+  // Show loading skeleton
+  if (isLoading && apiSlides.length === 0) {
+    return <HeroSliderSkeleton />;
+  }
+
+  // Show error fallback if API fails
+  if (error && apiSlides.length === 0) {
+    console.warn("Using default slides due to API error:", error);
+  }
 
   return (
     <section className="relative h-[600px] overflow-hidden">
-      {slides.map((slide, index) => (
+      {activeSlides.map((slide, index) => (
         <div
           key={slide.id}
           className={`absolute inset-0 transition-opacity duration-1000 ${
             index === currentSlide ? "opacity-100" : "opacity-0"
           }`}
         >
-          <Image
-            src={slide.image}
-            alt={slide.title}
-            className="w-full h-full object-cover"
-            priority={index === 0}
-          />
+          <div className="relative w-full h-full">
+            <Image
+              src={slide.image}
+              alt={slide.title}
+              fill
+              className="object-cover"
+              priority={index === 0}
+              sizes="100vw"
+            />
+          </div>
           {/* <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/30" /> */}
           <div className="absolute inset-0 bg-gradient-to-r from-foreground/80  dark:from-background/70 to-foreground/30 dark:to-background/30" />
         </div>
@@ -135,7 +120,7 @@ const HeroSlider = ({
 
       <div className="relative h-full container mx-auto px-4 flex items-center">
         <div className="max-w-2xl animate-slide-up space-y-6">
-          {slides.map((slide, index) => (
+          {activeSlides.map((slide, index) => (
             <div
               key={slide.id}
               className={`transition-opacity duration-500 ${
@@ -152,7 +137,7 @@ const HeroSlider = ({
                 variant="Regular_H4"
                 className="text-primary-foreground/90 mb-6"
               >
-                {slide.description}
+                {slide.subtitle}
               </Typography>
 
               <div className="flex flex-wrap gap-4">
@@ -176,7 +161,7 @@ const HeroSlider = ({
 
       {/* Slider Indicators */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
-        {slides.map((_, index) => (
+        {activeSlides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
