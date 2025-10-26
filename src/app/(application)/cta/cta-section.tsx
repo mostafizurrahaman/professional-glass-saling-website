@@ -141,8 +141,7 @@ export function CTASection() {
       <div
         className="gradient-bg absolute inset-0 opacity-90"
         style={{
-          background:
-            "linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #667eea 75%, #764ba2 100%)",
+          background: "var(--gradient-primary)",
           backgroundSize: "400% 400%",
         }}
       />
@@ -166,16 +165,16 @@ export function CTASection() {
 
       {/* Floating Decorative Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="float-element absolute top-10 left-10 text-white/20">
+        <div className="float-element absolute top-10 left-10 text-primary-foreground/20">
           <Sparkles className="w-12 h-12" />
         </div>
-        <div className="float-element absolute top-20 right-20 text-white/20">
+        <div className="float-element absolute top-20 right-20 text-primary-foreground/20">
           <Star className="w-8 h-8" />
         </div>
-        <div className="float-element absolute bottom-10 left-1/4 text-white/20">
+        <div className="float-element absolute bottom-10 left-1/4 text-primary-foreground/20">
           <Zap className="w-10 h-10" />
         </div>
-        <div className="float-element absolute bottom-20 right-1/3 text-white/20">
+        <div className="float-element absolute bottom-20 right-1/3 text-primary-foreground/20">
           <Star className="w-6 h-6" />
         </div>
       </div>
@@ -185,9 +184,9 @@ export function CTASection() {
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
           <div className="flex justify-center mb-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20">
-              <Sparkles className="w-4 h-4 text-yellow-400" />
-              <Typography variant="Medium_H6" className="text-white">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 backdrop-blur-sm border border-primary/20">
+              <Sparkles className="w-4 h-4 text-amber-400" />
+              <Typography variant="Medium_H6" className="text-primary-foreground">
                 Limited Time Offer
               </Typography>
             </div>
@@ -196,7 +195,7 @@ export function CTASection() {
           {/* Title */}
           <Typography
             variant="Bold_H1"
-            className="cta-title text-white mb-6 drop-shadow-lg"
+            className="cta-title text-primary-foreground mb-6 drop-shadow-lg"
           >
             Ready to Transform Your Space?
           </Typography>
@@ -204,7 +203,7 @@ export function CTASection() {
           {/* Subtitle */}
           <Typography
             variant="Regular_H4"
-            className="cta-subtitle text-white/90 mb-8 max-w-2xl mx-auto"
+            className="cta-subtitle text-primary-foreground/90 mb-8 max-w-2xl mx-auto"
           >
             Get a free consultation and quote today. Our experts are ready to
             bring your vision to life.
@@ -220,10 +219,10 @@ export function CTASection() {
             ].map((feature, index) => (
               <div
                 key={index}
-                className="feature-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20"
+                className="feature-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 backdrop-blur-sm border border-primary/20"
               >
-                <ChevronRight className="w-3 h-3 text-white" />
-                <Typography variant="Regular_H7" className="text-white/90">
+                <ChevronRight className="w-3 h-3 text-primary-foreground" />
+                <Typography variant="Regular_H7" className="text-primary-foreground/90">
                   {feature}
                 </Typography>
               </div>
@@ -246,7 +245,7 @@ export function CTASection() {
               <Button
                 size="lg"
                 variant="outline"
-                className="cta-button glass-button text-white border-white/30 hover:bg-white/10 min-w-[180px] group"
+                className="cta-button glass-button text-foreground border-foreground/30 hover:bg-background/10 min-w-[180px] group"
               >
                 <Phone className="w-5 h-5 mr-2" />
                 <Typography variant="SemiBold_H5">Call Us Now</Typography>
@@ -257,7 +256,7 @@ export function CTASection() {
               <Button
                 size="lg"
                 variant="outline"
-                className="cta-button glass-button text-white border-white/30 hover:bg-white/10 min-w-[180px] group"
+                className="cta-button glass-button text-foreground border-foreground/30 hover:bg-background/10 min-w-[180px] group"
               >
                 <MessageSquare className="w-5 h-5 mr-2" />
                 <Typography variant="SemiBold_H5">Live Chat</Typography>
@@ -266,29 +265,29 @@ export function CTASection() {
           </div>
 
           {/* Trust Indicators */}
-          <div className="mt-12 pt-8 border-t border-white/20">
+          <div className="mt-12 pt-8 border-t border-primary/20">
             <div className="flex flex-wrap justify-center items-center gap-8">
               <div className="text-center">
-                <Typography variant="Bold_H3" className="text-white">
+                <Typography variant="Bold_H3" className="text-primary-foreground">
                   500+
                 </Typography>
-                <Typography variant="Regular_H7" className="text-white/80">
+                <Typography variant="Regular_H7" className="text-primary-foreground/80">
                   Happy Clients
                 </Typography>
               </div>
               <div className="text-center">
-                <Typography variant="Bold_H3" className="text-white">
+                <Typography variant="Bold_H3" className="text-primary-foreground">
                   10+
                 </Typography>
-                <Typography variant="Regular_H7" className="text-white/80">
+                <Typography variant="Regular_H7" className="text-primary-foreground/80">
                   Years Experience
                 </Typography>
               </div>
               <div className="text-center">
-                <Typography variant="Bold_H3" className="text-white">
+                <Typography variant="Bold_H3" className="text-primary-foreground">
                   24/7
                 </Typography>
-                <Typography variant="Regular_H7" className="text-white/80">
+                <Typography variant="Regular_H7" className="text-primary-foreground/80">
                   Support Available
                 </Typography>
               </div>
@@ -299,8 +298,8 @@ export function CTASection() {
 
       {/* Bottom Wave */}
       <div className="absolute bottom-0 left-0 right-0">
-        <svg viewBox="0 0 1440 120" className="w-full h-20 fill-background">
-          <path d="M0,32L48,37.3C96,43,192,53,288,58.7C384,64,480,64,576,58.7C672,53,768,43,864,48C960,53,1056,75,1152,80C1248,85,1344,75,1392,69.3L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" />
+        <svg viewBox="0 0 1440 120" className="w-full h-20">
+          <path d="M0,32L48,37.3C96,43,192,53,288,58.7C384,64,480,64,576,58.7C672,53,768,43,864,48C960,53,1056,75,1152,80C1248,85,1344,75,1392,69.3L1440,64L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" className="fill-background" />
         </svg>
       </div>
     </section>

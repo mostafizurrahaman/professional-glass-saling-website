@@ -359,11 +359,11 @@ const FooterWhatsApp = () => {
       {/* Floating WhatsApp Button */}
       <button
         onClick={handleWhatsAppClick}
-        className="whatsapp-float fixed bottom-24 left-8 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20BA5A] text-white shadow-2xl flex cursor-pointer items-center justify-center hover:scale-110 transition-all duration-300 z-50 group"
+        className="whatsapp-float fixed bottom-24 left-8 w-14 h-14 rounded-full bg-green-600 hover:bg-green-700 text-background shadow-2xl flex cursor-pointer items-center justify-center hover:scale-110 transition-all duration-300 z-50 group"
         aria-label="Chat on WhatsApp"
       >
         {/* Pulse ring effect */}
-        <div className="whatsapp-pulse absolute inset-0 rounded-full bg-[#25D366]" />
+        <div className="whatsapp-pulse absolute inset-0 rounded-full bg-green-600" />
 
         <MessageCircle className="w-7 h-7 relative z-10 group-hover:scale-110 transition-transform" />
 
@@ -376,7 +376,7 @@ const FooterWhatsApp = () => {
       {/* Back to top button */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className="fixed bottom-8 right-8 w-12 h-12 rounded-full gradient-primary text-primary-foreground shadow-lg flex items-center justify-center hover:scale-110 transition-all duration-300 z-50 group"
+        className="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center hover:scale-110 transition-all duration-300 z-50 group"
         aria-label="Back to top"
       >
         <ArrowUpRight className="w-5 h-5" />
