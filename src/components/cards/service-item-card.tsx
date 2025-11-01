@@ -3,7 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Eye, Zap, Sparkles } from "lucide-react";
@@ -11,7 +11,7 @@ import { Typography } from "@/components/typography";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import img1 from "@/assets/istockphoto-2212194349-612x612.webp";
-interface ChildServiceCardProps {
+export interface ServiceItemCardProps {
   title: string;
   tagline: string;
   image: string;
@@ -20,14 +20,14 @@ interface ChildServiceCardProps {
   onSeeDetails?: () => void;
 }
 
-export function ChildServiceCard({
+export function ServiceItemCard({
   title,
   tagline,
   image,
   badge,
   isPremium = false,
   onSeeDetails,
-}: ChildServiceCardProps) {
+}: ServiceItemCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
 

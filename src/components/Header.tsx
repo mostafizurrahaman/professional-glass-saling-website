@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,8 +9,13 @@ import IcoLogo from "@/assets/icons/ico-logo";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const navLinks = [
     { name: "Home", path: "/" },
@@ -64,11 +69,14 @@ const Header = () => {
               size="icon"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="rounded-full"
+              suppressHydrationWarning
             >
-              {theme === "dark" ? (
+              {mounted && theme === "dark" ? (
                 <Sun className="h-5 w-5" />
-              ) : (
+              ) : mounted ? (
                 <Moon className="h-5 w-5" />
+              ) : (
+                <div className="h-5 w-5" />
               )}
             </Button>
             <Link href="/get-quotation">

@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -20,17 +21,12 @@ import {
 import { Typography } from "@/components/typography";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import img1 from "@/assets/istockphoto-2212194349-612x612.webp";
+import { Category } from "@/api";
 
-interface ParentServiceCardProps {
-  icon: string;
-  title: string;
-  description: string;
-  coverImage: string;
-  servicesCount: number;
-  addons: string[];
-  isNew?: boolean;
+export interface ServiceCategoryCardProps {
+  category: Category;
   onExplore?: () => void;
+  isNew?: boolean;
 }
 
 // Icon mapping for different addon types
@@ -48,16 +44,11 @@ const addonGradients = [
   "bg-gradient-to-r from-violet-500/20 to-indigo-500/20 hover:from-violet-500/30 hover:to-indigo-500/30 border-violet-500/30",
 ];
 
-export function ParentServiceCard({
-  icon,
-  title,
-  description,
-  coverImage,
-  servicesCount,
-  addons,
-  isNew = false,
+export function ServiceCategoryCard({
+  category,
   onExplore,
-}: ParentServiceCardProps) {
+  isNew = false,
+}: ServiceCategoryCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -94,7 +85,7 @@ export function ParentServiceCard({
       });
 
       // Animate addon badges on hover
-      gsap.utils.toArray(".addon-badge").forEach((badge: any, index) => {
+      gsap.utils.toArray(".addon-badge").forEach((badge: any) => {
         gsap.set(badge, { transformOrigin: "center" });
         badge.addEventListener("mouseenter", () => {
           gsap.to(badge, { scale: 1.05, duration: 0.2 });
@@ -135,8 +126,8 @@ export function ParentServiceCard({
       {/* Cover Image Section - reduced height */}
       <div className="relative h-48 overflow-hidden bg-gradient-to-b from-muted/50 to-background">
         <Image
-          src={img1 || coverImage}
-          alt={title}
+          src={category.cardImage?.url as string}
+          alt={category.cardImage?.altText || category.name}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-110"
         />
@@ -145,7 +136,7 @@ export function ParentServiceCard({
         {/* Floating Icon with glass effect - smaller */}
         <div className="float-element absolute bottom-3 left-3">
           <div className="glass-button rounded-xl p-2.5 backdrop-blur-xl">
-            <span className="text-4xl filter drop-shadow-lg">{icon}</span>
+            <span className="text-4xl filter drop-shadow-lg">🏢️</span>
           </div>
         </div>
 
@@ -153,7 +144,7 @@ export function ParentServiceCard({
         <div className="absolute bottom-3 right-3 glass-button rounded-full px-3 py-1.5 flex items-center gap-1.5">
           <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
           <Typography variant="Medium_H7" className="text-foreground">
-            {servicesCount} Services
+            {category._count?.services || 0} Services
           </Typography>
         </div>
       </div>
@@ -166,14 +157,14 @@ export function ParentServiceCard({
             variant="Bold_H3"
             className="bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent"
           >
-            {title}
+            {category.name}
           </Typography>
           <Typography
             variant="Regular_H6"
             className="text-muted-foreground"
             maxLines={2}
           >
-            {description}
+            {category.description || category.tagline}
           </Typography>
         </div>
 
@@ -192,7 +183,7 @@ export function ParentServiceCard({
           </div>
 
           <div className="flex flex-wrap gap-2">
-            {addons.slice(0, 3).map((addon, index) => (
+            {category.categoryAddons?.slice(0, 3).map((addon, index) => (
               <div
                 key={index}
                 className={cn(
@@ -207,12 +198,12 @@ export function ParentServiceCard({
               >
                 {/* Icon with gradient */}
                 <span className="text-primary/70 group-hover/badge:text-primary transition-colors">
-                  {getAddonIcon(addon, index)}
+                  {getAddonIcon(addon.addonText, index)}
                 </span>
 
                 {/* Text */}
                 <span className="text-xs font-medium text-foreground/80 group-hover/badge:text-foreground transition-colors">
-                  {addon}
+                  {addon.addonText}
                 </span>
 
                 {/* Shimmer effect on hover */}
@@ -222,42 +213,21 @@ export function ParentServiceCard({
               </div>
             ))}
 
-            {addons.length > 3 && (
+            {(category.categoryAddons?.length || 0) > 3 && (
               <div className="inline-flex flex-wrap items-center gap-1 px-2.5 py-1.5 rounded-full bg-gradient-to-r from-primary/10 to-primary/5 border border-primary/20 hover:border-primary/30 transition-all duration-300">
                 <Check className="w-3 h-3 text-primary" />
                 <span className="text-xs font-medium text-primary">
-                  +{addons.length - 3} more
+                  +{(category.categoryAddons?.length || 0) - 3} more
                 </span>
               </div>
             )}
           </div>
-
-          {/* Alternative: Solid gradient badges */}
-          {/* <div className="flex flex-wrap gap-1.5">
-            {addons.slice(0, 3).map((addon, index) => (
-              <Badge
-                key={index}
-                className={cn(
-                  "addon-badge",
-                  "text-xs py-1 px-2.5",
-                  "bg-gradient-to-r text-white border-0",
-                  "hover:shadow-md transition-all duration-300",
-                  index === 0 && "from-blue-500 to-purple-500",
-                  index === 1 && "from-emerald-500 to-teal-500",
-                  index === 2 && "from-orange-500 to-pink-500"
-                )}
-              >
-                <Check className="w-3 h-3 mr-1" />
-                {addon}
-              </Badge>
-            ))}
-          </div> */}
         </div>
 
         {/* CTA Button with gradient - smaller */}
         <Button
           onClick={onExplore}
-          className="w-full gradient-primary hover:opacity-90 text-primary-foreground shadow-lg group/btn cursor-pointer"
+          className="w-full gradient-primary  hover:opacity-90 text-primary-foreground shadow-lg group/btn cursor-pointer"
           size="default"
         >
           <Typography variant="Medium_H6" className="flex-1">

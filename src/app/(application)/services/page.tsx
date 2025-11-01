@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Typography } from "@/components/typography";
 
 const Services = () => {
   const services = [
@@ -73,11 +74,13 @@ const Services = () => {
       <section className="py-20 gradient-hero text-white">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-5xl font-bold mb-6">Our Services</h1>
-            <p className="text-xl text-white/90">
+            <Typography variant="Bold_H1" className="text-5xl mb-6 text-white">
+              Our Services
+            </Typography>
+            <Typography variant="Regular_H4" className="text-xl text-white/90">
               Comprehensive glass solutions for every need. Professional
               installation, repair, and custom design services.
-            </p>
+            </Typography>
           </div>
         </div>
       </section>
@@ -95,10 +98,12 @@ const Services = () => {
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full gradient-primary mb-6 group-hover:scale-110 transition-transform">
                     <service.icon className="w-8 h-8 text-white" />
                   </div>
-                  <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-                  <p className="text-muted-foreground mb-6">
+                  <Typography variant="Bold_H3" className="text-2xl mb-4">
+                    {service.title}
+                  </Typography>
+                  <Typography variant="Regular_H6" className="text-muted-foreground mb-6">
                     {service.description}
-                  </p>
+                  </Typography>
                   <ul className="space-y-2 mb-6">
                     {service.features.map((feature, index) => (
                       <li
@@ -127,11 +132,13 @@ const Services = () => {
       {/* CTA Section */}
       <section className="py-20 bg-card">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-4">Need a Custom Solution?</h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+          <Typography variant="Bold_H2" className="text-4xl mb-4">
+            Need a Custom Solution?
+          </Typography>
+          <Typography variant="Regular_H4" className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
             Every project is unique. Contact us to discuss your specific
             requirements and get a personalized quote.
-          </p>
+          </Typography>
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/get-quotation">
               <Button

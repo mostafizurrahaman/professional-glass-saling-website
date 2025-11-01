@@ -8,13 +8,14 @@ import { Typography } from "@/components/typography";
 import { Quote, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { Testimonial } from "@/api";
 
 interface TestimonialCardProps {
   name: string;
   role: string;
   company: string;
   content: string;
-  avatar: string;
+  avatar: Testimonial["image"];
   rating: number;
 }
 
@@ -96,7 +97,7 @@ export function TestimonialCard({
 
         {/* Rating Stars */}
         <div className="flex gap-1" style={{ marginBottom: "1.5rem" }}>
-          {Array.from({ length: 5 }).map((_, index) => (
+          {Array.from({ length: Number(rating) || 5 }).map((_, index) => (
             <Star
               key={index}
               className={cn(
@@ -130,11 +131,11 @@ export function TestimonialCard({
             <div className="relative">
               <div className="w-8 h-8 rounded-full overflow-hidden ring-2 ring-primary/30 ring-offset-2 ring-offset-background">
                 <Image
-                  src={avatar}
+                  src={avatar?.url as string}
                   alt={name}
                   width={32}
                   height={32}
-                  className="object-cover w-full h-full"
+                  className="object-cover size-8"
                 />
               </div>
               {/* Online indicator */}
@@ -147,7 +148,7 @@ export function TestimonialCard({
               </Typography>
               <Typography
                 variant="Regular_H7"
-                className="text-muted-foreground"
+                className="text-muted-foreground truncate w-full block"
               >
                 {role} • {company}
               </Typography>

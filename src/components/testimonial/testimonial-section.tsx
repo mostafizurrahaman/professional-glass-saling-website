@@ -7,9 +7,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 import { Typography } from "@/components/typography";
-import { TestimonialCard } from "./testimonial-card";
+import { CustomerReviewCard } from "@/components/cards";
 import { Quote, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useTestimonials } from "@/hooks";
+import { Testimonial as ApiTestimonial } from "@/api";
 
 // Import Swiper styles
 import "swiper/css";
@@ -17,8 +19,8 @@ import "swiper/css/pagination";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export interface Testimonial {
-  id: string;
+// Interface for testimonial card props (same as defined in testimonial-card.tsx)
+interface TestimonialCardProps {
   name: string;
   role: string;
   company: string;
@@ -27,19 +29,40 @@ export interface Testimonial {
   rating: number;
 }
 
+// Helper function to convert API testimonial to component format
+const convertApiTestimonial = (
+  apiTestimonial: ApiTestimonial
+): TestimonialCardProps => ({
+  name: apiTestimonial.name,
+  role: apiTestimonial.position || "Customer",
+  company: apiTestimonial.company || "",
+  content: apiTestimonial.message,
+  avatar: apiTestimonial.image?.url || "/avatars/default.jpg",
+  rating: apiTestimonial.rating,
+});
+
 interface TestimonialsSectionProps {
-  testimonials: Testimonial[];
+  testimonials?: ApiTestimonial[];
   title?: string;
   subtitle?: string;
   badge?: string;
+  useApi?: boolean;
 }
 
 export function TestimonialsSection({
-  testimonials,
   title = "What Our Clients Say",
   subtitle = "Trusted by thousands of satisfied customers worldwide",
   badge = "Testimonials",
 }: TestimonialsSectionProps) {
+  // Fetch testimonials from API if useApi is true
+  const { data, isLoading, error } = useTestimonials({
+    page: 1,
+    limit: 10,
+    isActive: true,
+    sortBy: "createdAt",
+    sortOrder: "desc",
+  });
+
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
   const subtitleRef = useRef<HTMLDivElement>(null);
@@ -192,41 +215,68 @@ export function TestimonialsSection({
 
         {/* Testimonials Slider */}
         <div ref={swiperRef} className="max-w-7xl mx-auto">
-          <Swiper
-            modules={[Pagination, Autoplay]}
-            spaceBetween={30}
-            slidesPerView={1}
-            pagination={{
-              clickable: true,
-              dynamicBullets: true,
-              dynamicMainBullets: 3,
-            }}
-            autoplay={{
-              pauseOnMouseEnter: true,
-            }}
-            speed={800}
-            breakpoints={{
-              640: {
-                slidesPerView: 1,
-                spaceBetween: 20,
-              },
-              768: {
-                slidesPerView: 2,
-                spaceBetween: 24,
-              },
-              1024: {
-                slidesPerView: 3,
-                spaceBetween: 30,
-              },
-            }}
-            className="testimonials-swiper !pb-16"
-          >
-            {testimonials.map((testimonial) => (
-              <SwiperSlide key={testimonial.id} className="!h-auto flex">
-                <TestimonialCard {...testimonial} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          {isLoading ? (
+            <div className="flex justify-center items-center py-16">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            </div>
+          ) : error ? (
+            <div className="text-center py-16">
+              <Typography
+                variant="Regular_H5"
+                className="text-muted-foreground"
+              >
+                Unable to load testimonials at this time. Please try again
+                later.
+              </Typography>
+            </div>
+          ) : data?.length === 0 ? (
+            <div className="text-center py-16">
+              <Typography
+                variant="Regular_H5"
+                className="text-muted-foreground"
+              >
+                No testimonials available yet.
+              </Typography>
+            </div>
+          ) : (
+            <Swiper
+              modules={[Pagination, Autoplay]}
+              spaceBetween={30}
+              slidesPerView={1}
+              pagination={{
+                clickable: true,
+                dynamicBullets: true,
+                dynamicMainBullets: 3,
+              }}
+              autoplay={{
+                pauseOnMouseEnter: true,
+              }}
+              speed={800}
+              breakpoints={{
+                640: {
+                  slidesPerView: 1,
+                  spaceBetween: 20,
+                },
+                768: {
+                  slidesPerView: 2,
+                  spaceBetween: 24,
+                },
+                1024: {
+                  slidesPerView: 3,
+                  spaceBetween: 30,
+                },
+              }}
+              className="testimonials-swiper !pb-16"
+            >
+              {data?.map((testimonial) => (
+                <SwiperSlide key={testimonial?.id} className="!h-auto flex">
+                  <CustomerReviewCard
+                    testimonial={testimonial}
+                  />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          )}
         </div>
       </div>
     </section>

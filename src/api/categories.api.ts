@@ -16,11 +16,18 @@ export const getAllCategories = async (
     if (params.sortBy) searchParams.append('sortBy', params.sortBy);
     if (params.sortOrder) searchParams.append('sortOrder', params.sortOrder);
     if (params.isActive !== undefined) searchParams.append('isActive', params.isActive.toString());
+    if (params.isPremium !== undefined) searchParams.append('isPremium', params.isPremium.toString());
+    if (params.isRepairingService !== undefined) searchParams.append('isRepairingService', params.isRepairingService.toString());
+    if (params.isShowHome !== undefined) searchParams.append('isShowHome', params.isShowHome.toString());
+    if (params.search) searchParams.append('search', params.search);
+    if (params.userId) searchParams.append('userId', params.userId);
+    if (params.from_date) searchParams.append('from_date', params.from_date);
+    if (params.to_date) searchParams.append('to_date', params.to_date);
   }
   
   const url = searchParams.toString() 
-    ? `/get-all-categories?${searchParams.toString()}`
-    : "/get-all-categories";
+    ? `/categories?${searchParams.toString()}`
+    : "/categories";
     
   const response = await axiosInstance.get<GetAllCategoriesResponse>(url);
   return response.data;

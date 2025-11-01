@@ -47,7 +47,7 @@ const HeroSlider = ({
     limit: 10,
     sortBy: "orderNumber",
     sortOrder: "asc",
-    isActive: true,
+    active_only: true,
   });
   const router = useRouter();
 
@@ -57,7 +57,7 @@ const HeroSlider = ({
       id: slider.id,
       image: getImageUrl(slider.image),
       title: slider.title,
-      subtitle: slider.subtitle || slider.description || "", // Use description as fallback
+      subtitle: slider.subtitle || "",
       primaryButton: {
         text: slider.buttonText || "Get Started",
         link: getButtonUrl(slider),

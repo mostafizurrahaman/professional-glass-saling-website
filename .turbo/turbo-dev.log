@@ -2,59 +2,30 @@
 > glass-saling@0.1.0 dev
 > next dev --turbopack
 
+ ⚠ Port 3000 is in use by process 4912, using available port 3001 instead.
    ▲ Next.js 15.5.4 (Turbopack)
-   - Local:        http://localhost:3000
-   - Network:      http://192.168.0.105:3000
+   - Local:        http://localhost:3001
+   - Network:      http://192.168.0.107:3001
    - Environments: .env.local
 
  ✓ Starting...
- ✓ Ready in 6.4s
+ ✓ Ready in 5s
  ○ Compiling / ...
- ✓ Compiled / in 6s
+ ✓ Compiled / in 4.3s
  ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at Index (src\app\(application)\page.tsx:46:10)
-  44 |   }, []);
-  45 |
-> 46 |   useGSAP(
+    at ServicesSection (src\components\home\services-section.tsx:43:10)
+  41 |   const repairingCategories = Array.isArray(repairingResponse) ? repairingResponse : repairingResponse.data || [];
+  42 |
+> 43 |   useGSAP(
      |          ^
-  47 |     () => {
-  48 |       const cards = gsap.utils.toArray(".service-card");
-  49 | {
-  digest: '2978251754'
+  44 |     () => {
+  45 |       const cards = gsap.utils.toArray(".service-card");
+  46 | {
+  digest: '2330085198'
 }
- GET / 500 in 6736ms
+ GET / 500 in 4998ms
  ○ Compiling /favicon.ico ...
- ✓ Compiled /favicon.ico in 1011ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 1370ms
- GET /favicon.ico 200 in 777ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 269ms
- ✓ Compiled /services in 277ms
- GET /services 200 in 384ms
- GET /services 200 in 85ms
- ✓ Compiled /_not-found/page in 345ms
- GET /avatars/lisa.jpg 404 in 501ms
- ⨯ The requested resource isn't a valid image for /avatars/lisa.jpg received null
- GET /avatars/emily.jpg 404 in 653ms
- ⨯ The requested resource isn't a valid image for /avatars/emily.jpg received null
- GET /avatars/michael.jpg 404 in 663ms
- ⨯ The requested resource isn't a valid image for /avatars/michael.jpg received null
- GET /avatars/david.jpg 404 in 730ms
- ⨯ The requested resource isn't a valid image for /avatars/david.jpg received null
- GET /avatars/james.jpg 404 in 791ms
- ⨯ The requested resource isn't a valid image for /avatars/james.jpg received null
- ✓ Compiled in 86ms
- ✓ Compiled in 73ms
- ✓ Compiled in 71ms
- ✓ Compiled in 81ms
- ✓ Compiled in 66ms
- ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at Index (src\app\(application)\page.tsx:46:10)
-  44 |   }, []);
-  45 |
-> 46 |   useGSAP(
-     |          ^
-  47 |     () => {
-  48 |       const cards = gsap.utils.toArray(".service-card");
-  49 | {
-  digest: '1136843820'
-}
+ ✓ Compiled /favicon.ico in 664ms
+ GET /favicon.ico 200 in 947ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 1020ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 270ms

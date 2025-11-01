@@ -15,7 +15,10 @@ export const getAllSliders = async (
     if (params.limit) searchParams.append('limit', params.limit.toString());
     if (params.sortBy) searchParams.append('sortBy', params.sortBy);
     if (params.sortOrder) searchParams.append('sortOrder', params.sortOrder);
-    if (params.isActive !== undefined) searchParams.append('isActive', params.isActive.toString());
+    if (params.active_only !== undefined) searchParams.append('active_only', params.active_only.toString());
+    if (params.from_date) searchParams.append('from_date', params.from_date);
+    if (params.to_date) searchParams.append('to_date', params.to_date);
+    if (params.search) searchParams.append('search', params.search);
   }
   
   const url = searchParams.toString() 
