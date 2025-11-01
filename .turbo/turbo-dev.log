@@ -2,368 +2,62 @@
 > glass-saling@0.1.0 dev
 > next dev --turbopack
 
- ⚠ Port 3000 is in use by process 17088, using available port 3001 instead.
    ▲ Next.js 15.5.4 (Turbopack)
-   - Local:        http://localhost:3001
-   - Network:      http://192.168.0.107:3001
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.107:3000
    - Environments: .env.local
 
  ✓ Starting...
- ✓ Ready in 6.7s
+ ✓ Ready in 1488ms
+ ○ Compiling /_not-found/page ...
+ ✓ Compiled /_not-found/page in 2.4s
+ GET /galleries 404 in 2713ms
+ GET /galleries 404 in 339ms
+ ✓ Compiled /favicon.ico in 180ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 482ms
+ ✓ Compiled /services in 280ms
+ GET /services 200 in 404ms
  ○ Compiling / ...
- ✓ Compiled / in 4.8s
+ ✓ Compiled / in 571ms
  ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at ServicesSection (src\components\home\services-section.tsx:43:10)
-  41 |   const repairingCategories = Array.isArray(repairingResponse) ? repairingResponse : repairingResponse.data || [];
-  42 |
-> 43 |   useGSAP(
+    at ServicesSection (src\components\home\services-section.tsx:50:10)
+  48 |     : repairingResponse.data || [];
+  49 |
+> 50 |   useGSAP(
      |          ^
-  44 |     () => {
-  45 |       const cards = gsap.utils.toArray(".service-card");
-  46 | {
-  digest: '746790864'
+  51 |     () => {
+  52 |       const cards = gsap.utils.toArray(".service-card");
+  53 | {
+  digest: '3233277845'
 }
- GET / 500 in 5540ms
- ○ Compiling /all-categories ...
- ✓ Compiled /all-categories in 523ms
- GET /all-categories 200 in 620ms
- GET /all-categories 200 in 110ms
- ✓ Compiled /all-categories/[categoryId] in 442ms
- GET /all-categories/53f65908-10a2-471b-af88-1416619ebbf6 200 in 1074ms
- GET /all-categories/9c6b717e-b03c-4637-905c-49bdd03025db 200 in 74ms
- GET /all-categories/ea8b86ff-eb81-450b-99a7-0fceb62b6c55 200 in 82ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 83ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 217ms
- ✓ Compiled /favicon.ico in 332ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 699ms
+ GET / 500 in 857ms
  ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at ServicesSection (src\components\home\services-section.tsx:43:10)
-  41 |   const repairingCategories = Array.isArray(repairingResponse) ? repairingResponse : repairingResponse.data || [];
-  42 |
-> 43 |   useGSAP(
+    at ServicesSection (src\components\home\services-section.tsx:50:10)
+  48 |     : repairingResponse.data || [];
+  49 |
+> 50 |   useGSAP(
      |          ^
-  44 |     () => {
-  45 |       const cards = gsap.utils.toArray(".service-card");
-  46 | {
-  digest: '2147083614'
+  51 |     () => {
+  52 |       const cards = gsap.utils.toArray(".service-card");
+  53 | {
+  digest: '3233277845'
 }
- GET / 500 in 566ms
- ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at ServicesSection (src\components\home\services-section.tsx:43:10)
-  41 |   const repairingCategories = Array.isArray(repairingResponse) ? repairingResponse : repairingResponse.data || [];
-  42 |
-> 43 |   useGSAP(
-     |          ^
-  44 |     () => {
-  45 |       const cards = gsap.utils.toArray(".service-card");
-  46 | {
-  digest: '2147083614'
-}
- GET / 500 in 157ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 269ms
- GET /all-categories 200 in 176ms
- GET /all-categories 200 in 433ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 269ms
- GET /all-categories/53f65908-10a2-471b-af88-1416619ebbf6 200 in 208ms
- GET /all-categories/53f65908-10a2-471b-af88-1416619ebbf6 200 in 415ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 275ms
- GET /all-categories 200 in 80ms
- GET / 200 in 77ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 131ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 167ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 279ms
- ✓ Compiled in 99ms
- ✓ Compiled in 122ms
- ✓ Compiled in 143ms
- ✓ Compiled in 108ms
- ✓ Compiled in 97ms
- ✓ Compiled in 93ms
- ✓ Compiled in 100ms
- ✓ Compiled in 99ms
- ✓ Compiled in 106ms
- ✓ Compiled in 102ms
- ✓ Compiled in 97ms
- ✓ Compiled in 90ms
- ✓ Compiled in 94ms
- ✓ Compiled in 99ms
- ✓ Compiled in 89ms
- ✓ Compiled in 184ms
- ✓ Compiled in 194ms
- ✓ Compiled in 115ms
- ✓ Compiled in 119ms
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- ✓ Compiled in 511ms
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- ✓ Compiled in 175ms
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 923ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 269ms
- ✓ Compiled in 152ms
- ✓ Compiled in 107ms
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- ✓ Compiled in 99ms
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 748ms
- ✓ Compiled in 130ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 268ms
- ✓ Compiled in 183ms
- ✓ Compiled in 109ms
- ✓ Compiled in 88ms
- ✓ Compiled in 100ms
- ✓ Compiled in 84ms
- ✓ Compiled in 93ms
- ✓ Compiled in 90ms
- ✓ Compiled in 98ms
- ✓ Compiled in 81ms
- ✓ Compiled in 71ms
- ✓ Compiled in 99ms
- ✓ Compiled in 91ms
- ✓ Compiled in 106ms
- ✓ Compiled in 112ms
- ✓ Compiled in 84ms
- ✓ Compiled in 127ms
- ✓ Compiled in 108ms
- ✓ Compiled in 121ms
+ GET / 500 in 141ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 619ms
+ GET /favicon.ico 200 in 610ms
+ GET /services 200 in 160ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 309ms
+ GET /galleries 404 in 83ms
+ GET /galleries 404 in 125ms
+ ✓ Compiled /gallery in 336ms
+ GET /gallery 200 in 495ms
+ ✓ Compiled in 140ms
  ✓ Compiled in 125ms
- ✓ Compiled in 87ms
- ✓ Compiled in 89ms
- ✓ Compiled in 90ms
- ✓ Compiled in 106ms
- ✓ Compiled in 105ms
- ✓ Compiled in 93ms
- ✓ Compiled in 88ms
- ✓ Compiled in 90ms
- ✓ Compiled in 88ms
- ✓ Compiled in 89ms
- ✓ Compiled in 93ms
- ✓ Compiled in 88ms
- ✓ Compiled in 93ms
- ✓ Compiled in 90ms
+ ✓ Compiled in 144ms
  ✓ Compiled in 104ms
- ✓ Compiled in 85ms
- ✓ Compiled in 103ms
- ✓ Compiled in 86ms
- ✓ Compiled in 110ms
- ✓ Compiled in 90ms
- ✓ Compiled in 90ms
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- ✓ Compiled in 90ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 619ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 258ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 605ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 267ms
- ✓ Compiled in 130ms
- ✓ Compiled in 150ms
- ✓ Compiled in 97ms
- ✓ Compiled in 86ms
- ✓ Compiled in 98ms
- ✓ Compiled in 120ms
- ✓ Compiled in 101ms
- ✓ Compiled in 104ms
- ✓ Compiled in 92ms
- ✓ Compiled in 93ms
- ✓ Compiled in 102ms
- ✓ Compiled in 188ms
- ✓ Compiled in 84ms
- ✓ Compiled in 96ms
- ✓ Compiled in 110ms
- ✓ Compiled in 110ms
- ✓ Compiled in 89ms
- ✓ Compiled in 102ms
- ✓ Compiled in 118ms
- ✓ Compiled /all-categories/[categoryId] in 66ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 285ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 87ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 78ms
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- ✓ Compiled in 112ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 667ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 266ms
- ✓ Compiled in 96ms
- ✓ Compiled in 89ms
- ✓ Compiled in 178ms
- ✓ Compiled in 113ms
- ✓ Compiled in 88ms
- ✓ Compiled in 89ms
- ✓ Compiled in 95ms
- ✓ Compiled in 127ms
- ✓ Compiled in 97ms
- ✓ Compiled in 104ms
- ✓ Compiled /all-categories/[categoryId] in 49ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 251ms
- ✓ Compiled in 163ms
- ⨯ ./apps/glass-saling/src/components/cards/service-item-card.tsx:204:17
-Parsing ecmascript source code failed
-[0m [90m 202 |[39m                   [33m<[39m[33m/[39m[33mTypography[39m[33m>[39m
- [90m 203 |[39m                 [33m<[39m[33m/[39m[33mli[39m[33m>[39m
-[31m[1m>[22m[39m[90m 204 |[39m               ))}
- [90m     |[39m                 [31m[1m^[22m[39m
- [90m 205 |[39m             [33m<[39m[33m/[39m[33mul[39m[33m>[39m
- [90m 206 |[39m           [33m<[39m[33m/[39m[33mdiv[39m[33m>[39m
- [90m 207 |[39m         )}[0m
-
-Expected '</', got '}'
-
-Import traces:
-  Client Component Browser:
-    ./apps/glass-saling/src/components/cards/service-item-card.tsx [Client Component Browser]
-    ./apps/glass-saling/src/app/(application)/all-categories/[categoryId]/page.tsx [Client Component Browser]
-    ./apps/glass-saling/src/app/(application)/all-categories/[categoryId]/page.tsx [Server Component]
-
-  Client Component SSR:
-    ./apps/glass-saling/src/components/cards/service-item-card.tsx [Client Component SSR]
-    ./apps/glass-saling/src/app/(application)/all-categories/[categoryId]/page.tsx [Client Component SSR]
-    ./apps/glass-saling/src/app/(application)/all-categories/[categoryId]/page.tsx [Server Component]
-
-
- ○ Compiling /_error ...
- ✓ Compiled /_error in 1792ms
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- ✓ Compiled in 2ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 500 in 2724ms
- ✓ Compiled /all-categories/[categoryId] in 45ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 561ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 569ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 275ms
- ✓ Compiled in 110ms
- ✓ Compiled in 115ms
- ✓ Compiled in 93ms
- ✓ Compiled in 105ms
- ✓ Compiled in 98ms
- ✓ Compiled /all-categories/[categoryId] in 48ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 191ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 77ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 78ms
- ✓ Compiled in 95ms
- ✓ Compiled in 99ms
- ✓ Compiled in 153ms
- ✓ Compiled in 85ms
- ✓ Compiled in 282ms
- ✓ Compiled / in 41ms
- GET / 200 in 177ms
- ✓ Compiled /_not-found/page in 347ms
- GET /contact 404 in 428ms
- GET /contact 404 in 353ms
- GET / 200 in 68ms
- GET / 200 in 72ms
  ✓ Compiled in 94ms
- ✓ Compiled in 129ms
- ✓ Compiled in 109ms
- ✓ Compiled in 107ms
- ✓ Compiled in 101ms
- ✓ Compiled in 112ms
- ✓ Compiled in 91ms
- ✓ Compiled in 75ms
- ⚠ Fast Refresh had to perform a full reload due to a runtime error.
- ✓ Compiled in 92ms
- ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at ServicesSection (src\components\home\services-section.tsx:50:10)
-  48 |     : repairingResponse.data || [];
-  49 |
-> 50 |   useGSAP(
-     |          ^
-  51 |     () => {
-  52 |       const cards = gsap.utils.toArray(".service-card");
-  53 | {
-  digest: '3771101077'
-}
- GET / 500 in 725ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 746ms
- GET /favicon.ico 200 in 763ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 267ms
- ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at ServicesSection (src\components\home\services-section.tsx:50:10)
-  48 |     : repairingResponse.data || [];
-  49 |
-> 50 |   useGSAP(
-     |          ^
-  51 |     () => {
-  52 |       const cards = gsap.utils.toArray(".service-card");
-  53 | {
-  digest: '3771101077'
-}
- GET / 500 in 173ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 271ms
- ✓ Compiled in 95ms
- ✓ Compiled /all-categories/[categoryId] in 40ms
- GET /all-categories/53f65908-10a2-471b-af88-1416619ebbf6 200 in 190ms
- GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 72ms
- GET /all-categories/ea8b86ff-eb81-450b-99a7-0fceb62b6c55 200 in 86ms
- GET / 200 in 154ms
- ✓ Compiled /about-us in 326ms
- GET /about-us 200 in 412ms
- ✓ Compiled /services in 318ms
- GET /services 200 in 414ms
- GET /about-us 200 in 68ms
- GET / 200 in 76ms
- GET /about-us 200 in 114ms
- GET /services 200 in 108ms
- GET / 200 in 63ms
- GET /about-us 200 in 115ms
- GET /services 200 in 106ms
- GET /about-us 200 in 72ms
- GET / 200 in 63ms
- GET /services 200 in 100ms
- ✓ Compiled /gallery in 223ms
- GET /gallery 200 in 281ms
- GET /services 200 in 114ms
- GET /about-us 200 in 84ms
- GET / 200 in 60ms
- GET /about-us 200 in 78ms
- GET / 200 in 62ms
- GET /about-us 200 in 73ms
- GET /services 200 in 87ms
- GET / 200 in 58ms
- GET /about-us 200 in 80ms
- GET / 200 in 63ms
- GET /services 200 in 95ms
- GET /gallery 200 in 66ms
- GET /services 200 in 110ms
- GET /about-us 200 in 88ms
- GET /services 200 in 99ms
- GET /services 200 in 460ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 263ms
- GET / 200 in 61ms
- GET /services 200 in 112ms
- ✓ Compiled in 96ms
- ✓ Compiled in 111ms
- ✓ Compiled in 101ms
- ✓ Compiled in 103ms
- ✓ Compiled in 133ms
- ✓ Compiled in 89ms
- ✓ Compiled in 99ms
- ✓ Compiled in 96ms
- ✓ Compiled in 100ms
- ✓ Compiled /all-categories in 58ms
- GET /all-categories 200 in 197ms
- GET / 200 in 62ms
- GET /services 200 in 93ms
- GET /gallery 200 in 66ms
- ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at ServicesSection (src\components\home\services-section.tsx:50:10)
-  48 |     : repairingResponse.data || [];
-  49 |
-> 50 |   useGSAP(
-     |          ^
-  51 |     () => {
-  52 |       const cards = gsap.utils.toArray(".service-card");
-  53 | {
-  digest: '3771101077'
-}
- GET / 500 in 326ms
- ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
-    at ServicesSection (src\components\home\services-section.tsx:50:10)
-  48 |     : repairingResponse.data || [];
-  49 |
-> 50 |   useGSAP(
-     |          ^
-  51 |     () => {
-  52 |       const cards = gsap.utils.toArray(".service-card");
-  53 | {
-  digest: '3771101077'
-}
- GET / 500 in 163ms
- GET /gallery 200 in 60ms
- GET /gallery 200 in 170ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 263ms
+ ✓ Compiled in 191ms
+ ✓ Compiled /about-us in 269ms
+ GET /about-us 200 in 346ms
+ GET /images/about-banner.jpg 404 in 162ms
+ ⨯ The requested resource isn't a valid image for /images/about-banner.jpg received null

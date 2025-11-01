@@ -3,6 +3,7 @@ export * from "./category.types";
 export * from "./service.types";
 export * from "./testimonial.types";
 export * from "./contact.types";
+export * from "./gallery.types";
 
 // Common pagination and sorting types
 export interface PaginationParams {
@@ -12,5 +13,5 @@ export interface PaginationParams {
 
 export interface SortParams {
   sortBy?: string;
-  sortOrder?: 'asc' | 'desc';
+  sortOrder?: "asc" | "desc";
 }
