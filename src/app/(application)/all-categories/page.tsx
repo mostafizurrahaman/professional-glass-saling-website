@@ -26,7 +26,7 @@ import { Label } from "@/components/ui/label";
 import { useCategories } from "@/hooks";
 import { Category } from "@/api";
 import { cn } from "@/lib/utils";
-
+import { useRouter } from "next/navigation";
 // View modes
 type ViewMode = "grid" | "list";
 
@@ -80,6 +80,8 @@ const AllCategories = () => {
   // Search suggestions (for demonstration)
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
+
+  const router = useRouter();
 
   const { data: categoriesResponse, isLoading } = useCategories({
     page: currentPage,
@@ -475,9 +477,9 @@ const AllCategories = () => {
                         <ServiceCategoryCard
                           key={category.id}
                           category={category}
-                          onExplore={() =>
-                            (window.location.href = `/services/${category.id}`)
-                          }
+                          onExplore={() => {
+                            router.push(`/all-categories/${category.id}`);
+                          }}
                         />
                       ) : (
                         // List view card

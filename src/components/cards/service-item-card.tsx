@@ -6,17 +6,26 @@ import { gsap } from "gsap";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Eye, Zap, Sparkles } from "lucide-react";
+import { ArrowUpRight, Eye, Zap, Sparkles, Check } from "lucide-react";
 import { Typography } from "@/components/typography";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import img1 from "@/assets/istockphoto-2212194349-612x612.webp";
+
+export interface ServiceAddon {
+  id: string;
+  addonText: string;
+  sortOrder: number;
+  isActive: boolean;
+}
+
 export interface ServiceItemCardProps {
   title: string;
   tagline: string;
   image: string;
   badge?: string;
   isPremium?: boolean;
+  serviceAddons?: ServiceAddon[];
   onSeeDetails?: () => void;
 }
 
@@ -26,10 +35,16 @@ export function ServiceItemCard({
   image,
   badge,
   isPremium = false,
+  serviceAddons = [],
   onSeeDetails,
 }: ServiceItemCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
+
+  // Filter and sort active addons
+  const activeAddons = serviceAddons
+    .filter((addon) => addon.isActive)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -79,7 +94,7 @@ export function ServiceItemCard({
         "group relative overflow-hidden",
         "border border-border hover:border-primary/50",
         "hover:shadow-xl transition-all duration-500",
-        "bg-card/95 hover:bg-card !pt-0",
+        "bg-card/95 hover:bg-card !pt-0 !pb-0",
         isPremium && "ring-2 ring-primary/20"
       )}
     >
@@ -161,13 +176,39 @@ export function ServiceItemCard({
           </Typography>
         </div>
 
+        {/* Add-ons Section */}
+        {activeAddons.length > 0 && (
+          <div className="space-y-2">
+            <ul className="space-y-2">
+              {activeAddons.map((addon) => (
+                <li
+                  key={addon.id}
+                  className="flex items-start gap-2 group/addon"
+                >
+                  <div className="shrink-0 mt-0.5">
+                    <div className="w-4 h-4 rounded-full bg-primary/10 flex items-center justify-center group-hover/addon:bg-primary/20 transition-colors">
+                      <Check className="w-3 h-3 text-primary" />
+                    </div>
+                  </div>
+                  <Typography
+                    variant="Regular_H6"
+                    className="text-muted-foreground capitalize text-sm flex-1 leading-relaxed"
+                  >
+                    {addon.addonText}
+                  </Typography>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {/* CTA Button */}
         <Button
           onClick={onSeeDetails}
           variant="ghost"
           className={cn(
             "w-full group/btn",
-            "hover:bg-primary hover:text-primary-foreground",
+            "bg-primary hover:text-primary-foreground",
             "transition-all duration-300",
             "cursor-pointer"
           )}

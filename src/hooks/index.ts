@@ -1,5 +1,5 @@
 export { useSliders } from "./useSliders";
 export { useCategories } from "./useCategories";
-export { useServicesByCategory } from "./useServicesByCategory";
+export { useServices } from "./useServices";
 export { useTestimonials } from "./useTestimonials";
 export { useContactForm } from "./useContactForm";

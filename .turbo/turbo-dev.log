@@ -2,16 +2,16 @@
 > glass-saling@0.1.0 dev
 > next dev --turbopack
 
- ⚠ Port 3000 is in use by process 4912, using available port 3001 instead.
+ ⚠ Port 3000 is in use by process 17088, using available port 3001 instead.
    ▲ Next.js 15.5.4 (Turbopack)
    - Local:        http://localhost:3001
    - Network:      http://192.168.0.107:3001
    - Environments: .env.local
 
  ✓ Starting...
- ✓ Ready in 5s
+ ✓ Ready in 6.7s
  ○ Compiling / ...
- ✓ Compiled / in 4.3s
+ ✓ Compiled / in 4.8s
  ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
     at ServicesSection (src\components\home\services-section.tsx:43:10)
   41 |   const repairingCategories = Array.isArray(repairingResponse) ? repairingResponse : repairingResponse.data || [];
@@ -21,11 +21,53 @@
   44 |     () => {
   45 |       const cards = gsap.utils.toArray(".service-card");
   46 | {
-  digest: '2330085198'
+  digest: '746790864'
 }
- GET / 500 in 4998ms
- ○ Compiling /favicon.ico ...
- ✓ Compiled /favicon.ico in 664ms
- GET /favicon.ico 200 in 947ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 1020ms
- GET /favicon.ico?favicon.2e9b307a.ico 200 in 270ms
+ GET / 500 in 5540ms
+ ○ Compiling /all-categories ...
+ ✓ Compiled /all-categories in 523ms
+ GET /all-categories 200 in 620ms
+ GET /all-categories 200 in 110ms
+ ✓ Compiled /all-categories/[categoryId] in 442ms
+ GET /all-categories/53f65908-10a2-471b-af88-1416619ebbf6 200 in 1074ms
+ GET /all-categories/9c6b717e-b03c-4637-905c-49bdd03025db 200 in 74ms
+ GET /all-categories/ea8b86ff-eb81-450b-99a7-0fceb62b6c55 200 in 82ms
+ GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 83ms
+ GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 217ms
+ ✓ Compiled /favicon.ico in 332ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 699ms
+ ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+    at ServicesSection (src\components\home\services-section.tsx:43:10)
+  41 |   const repairingCategories = Array.isArray(repairingResponse) ? repairingResponse : repairingResponse.data || [];
+  42 |
+> 43 |   useGSAP(
+     |          ^
+  44 |     () => {
+  45 |       const cards = gsap.utils.toArray(".service-card");
+  46 | {
+  digest: '2147083614'
+}
+ GET / 500 in 566ms
+ ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+    at ServicesSection (src\components\home\services-section.tsx:43:10)
+  41 |   const repairingCategories = Array.isArray(repairingResponse) ? repairingResponse : repairingResponse.data || [];
+  42 |
+> 43 |   useGSAP(
+     |          ^
+  44 |     () => {
+  45 |       const cards = gsap.utils.toArray(".service-card");
+  46 | {
+  digest: '2147083614'
+}
+ GET / 500 in 157ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 269ms
+ GET /all-categories 200 in 176ms
+ GET /all-categories 200 in 433ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 269ms
+ GET /all-categories/53f65908-10a2-471b-af88-1416619ebbf6 200 in 208ms
+ GET /all-categories/53f65908-10a2-471b-af88-1416619ebbf6 200 in 415ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 275ms
+ GET /all-categories 200 in 80ms
+ GET / 200 in 77ms
+ GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 131ms
+ GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 167ms
