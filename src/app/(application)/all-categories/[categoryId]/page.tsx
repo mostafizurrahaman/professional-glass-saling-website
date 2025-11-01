@@ -40,7 +40,9 @@ const sortOptions = [
 ];
 
 // Items per page options
-const itemsPerPageOptions = [12, 24, 36, 48];
+const itemsPerPageOptions = [
+  5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100,
+];
 
 const CategoryServicesPage = () => {
   const params = useParams();
@@ -218,66 +220,6 @@ const CategoryServicesPage = () => {
         </div>
       </section>
 
-      {/* Statistics Cards Section */}
-      {!isLoading && services.length > 0 && (
-        <section className="py-8 bg-muted/30">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <Card className="p-6 border-l-4 border-l-primary">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <Typography
-                      variant="Regular_H6"
-                      className="text-muted-foreground mb-1"
-                    >
-                      Total Services
-                    </Typography>
-                    <Typography variant="Bold_H3" className="text-2xl">
-                      {stats.total}
-                    </Typography>
-                  </div>
-                  <TrendingUp className="h-8 w-8 text-primary opacity-50" />
-                </div>
-              </Card>
-
-              <Card className="p-6 border-l-4 border-l-yellow-500">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <Typography
-                      variant="Regular_H6"
-                      className="text-muted-foreground mb-1"
-                    >
-                      Premium Services
-                    </Typography>
-                    <Typography variant="Bold_H3" className="text-2xl">
-                      {stats.premium}
-                    </Typography>
-                  </div>
-                  <Star className="h-8 w-8 text-yellow-500 opacity-50" />
-                </div>
-              </Card>
-
-              <Card className="p-6 border-l-4 border-l-blue-500">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <Typography
-                      variant="Regular_H6"
-                      className="text-muted-foreground mb-1"
-                    >
-                      Regular Services
-                    </Typography>
-                    <Typography variant="Bold_H3" className="text-2xl">
-                      {stats.regular}
-                    </Typography>
-                  </div>
-                  <Zap className="h-8 w-8 text-blue-500 opacity-50" />
-                </div>
-              </Card>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Filters and Controls Bar */}
       <section className="sticky top-0 z-40 bg-background border-b">
         <div className="container mx-auto px-4 py-4">
@@ -418,8 +360,9 @@ const CategoryServicesPage = () => {
                         isPremium={service.isPremium}
                         badge={service.isPremium ? "Premium" : undefined}
                         serviceAddons={service.serviceAddons}
-                        onSeeDetails={() => {
-                          toast.success("Service details coming soon");
+                        onBuyNow={() => {}}
+                        onContactUs={() => {
+                          router.push(`/contact-us`);
                         }}
                       />
                     ))}

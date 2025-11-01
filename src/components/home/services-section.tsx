@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ServiceCategoryCard } from "@/components/cards";
 import { Typography } from "@/components/typography";
 import { useCategories } from "@/hooks";
+import { useRouter } from "next/navigation";
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.registerPlugin(useGSAP);
@@ -26,6 +27,8 @@ export function ServicesSection() {
       isRepairingService: false,
     });
 
+  const router = useRouter();
+
   // Get repairing categories
   const { data: repairingResponse = [], isLoading: isLoadingRepairing } =
     useCategories({
@@ -37,8 +40,12 @@ export function ServicesSection() {
       isRepairingService: true,
     });
 
-  const regularCategories = Array.isArray(regularResponse) ? regularResponse : regularResponse.data || [];
-  const repairingCategories = Array.isArray(repairingResponse) ? repairingResponse : repairingResponse.data || [];
+  const regularCategories = Array.isArray(regularResponse)
+    ? regularResponse
+    : regularResponse.data || [];
+  const repairingCategories = Array.isArray(repairingResponse)
+    ? repairingResponse
+    : repairingResponse.data || [];
 
   useGSAP(
     () => {
@@ -109,7 +116,13 @@ export function ServicesSection() {
               ))
             ) : regularCategories.length > 0 ? (
               regularCategories.map((category) => (
-                <ServiceCategoryCard key={category.id} category={category} />
+                <ServiceCategoryCard
+                  key={category.id}
+                  category={category}
+                  onExplore={() => {
+                    router.push(`/all-categories/${category.id}`);
+                  }}
+                />
               ))
             ) : !isLoadingRepairing &&
               !isLoadingRegular &&

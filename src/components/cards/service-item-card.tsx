@@ -6,7 +6,17 @@ import { gsap } from "gsap";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Eye, Zap, Sparkles, Check } from "lucide-react";
+import {
+  ArrowUpRight,
+  Eye,
+  Zap,
+  Sparkles,
+  Check,
+  ShoppingCart,
+  MessageCircle,
+  CheckCircle,
+  CheckCircle2Icon,
+} from "lucide-react";
 import { Typography } from "@/components/typography";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -26,7 +36,8 @@ export interface ServiceItemCardProps {
   badge?: string;
   isPremium?: boolean;
   serviceAddons?: ServiceAddon[];
-  onSeeDetails?: () => void;
+  onBuyNow?: () => void;
+  onContactUs?: () => void;
 }
 
 export function ServiceItemCard({
@@ -36,7 +47,8 @@ export function ServiceItemCard({
   badge,
   isPremium = false,
   serviceAddons = [],
-  onSeeDetails,
+  onBuyNow,
+  onContactUs,
 }: ServiceItemCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -157,14 +169,6 @@ export function ServiceItemCard({
             >
               {title}
             </Typography>
-            {isPremium && (
-              <Badge
-                variant="outline"
-                className="text-xs shrink-0 border-primary/50"
-              >
-                Premium
-              </Badge>
-            )}
           </div>
 
           <Typography
@@ -180,19 +184,19 @@ export function ServiceItemCard({
         {activeAddons.length > 0 && (
           <div className="space-y-2">
             <ul className="space-y-2">
-              {activeAddons.map((addon) => (
+              {activeAddons?.slice(0, 3).map((addon) => (
                 <li
                   key={addon.id}
                   className="flex items-start gap-2 group/addon"
                 >
                   <div className="shrink-0 mt-0.5">
                     <div className="w-4 h-4 rounded-full bg-primary/10 flex items-center justify-center group-hover/addon:bg-primary/20 transition-colors">
-                      <Check className="w-3 h-3 text-primary" />
+                      <CheckCircle2Icon className="w-3 h-3 text-primary" />
                     </div>
                   </div>
                   <Typography
-                    variant="Regular_H6"
-                    className="text-muted-foreground capitalize text-sm flex-1 leading-relaxed"
+                    variant="Regular_H7"
+                    className="text-muted-foreground text-xs flex-1 leading-relaxed line-clamp-1"
                   >
                     {addon.addonText}
                   </Typography>
@@ -202,22 +206,38 @@ export function ServiceItemCard({
           </div>
         )}
 
-        {/* CTA Button */}
-        <Button
-          onClick={onSeeDetails}
-          variant="ghost"
-          className={cn(
-            "w-full group/btn",
-            "bg-primary hover:text-primary-foreground",
-            "transition-all duration-300",
-            "cursor-pointer"
-          )}
-        >
-          <Typography variant="Medium_H5" className="flex-1 text-left">
-            See Details
-          </Typography>
-          <ArrowUpRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:rotate-45" />
-        </Button>
+        {/* CTA Buttons */}
+        <div className="flex gap-2">
+          {/* Buy Now Button - Primary */}
+          <Button
+            onClick={onBuyNow}
+            className={cn(
+              "flex-1 group/btn",
+              "bg-primary hover:bg-primary/90 text-primary-foreground",
+              "transition-all duration-300",
+              "cursor-pointer"
+            )}
+          >
+            <ShoppingCart className="w-4 h-4 mr-2" />
+            <Typography variant="Medium_H6">Buy Now</Typography>
+            <ArrowUpRight className="w-4 h-4 ml-2 transition-transform group-hover/btn:rotate-45" />
+          </Button>
+
+          {/* Contact Us Button - Secondary */}
+          <Button
+            onClick={onContactUs}
+            variant="outline"
+            className={cn(
+              "flex-1 group/contact",
+              "border-primary/50 hover:bg-primary/10",
+              "transition-all duration-300",
+              "cursor-pointer"
+            )}
+          >
+            <MessageCircle className="w-4 h-4 mr-2" />
+            <Typography variant="Medium_H6">Contact</Typography>
+          </Button>
+        </div>
       </div>
 
       {/* Animated gradient orb */}

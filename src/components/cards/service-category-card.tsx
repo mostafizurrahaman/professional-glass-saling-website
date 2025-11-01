@@ -226,7 +226,7 @@ export function ServiceCategoryCard({
 
         {/* CTA Button with gradient - smaller */}
         <Button
-          onClick={onExplore}
+          onClick={() => onExplore?.()}
           className="w-full gradient-primary  hover:opacity-90 text-primary-foreground shadow-lg group/btn cursor-pointer"
           size="default"
         >
