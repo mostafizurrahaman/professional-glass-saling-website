@@ -1,7 +1,7 @@
 // app/about/page.tsx
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,124 +10,166 @@ import { Typography } from "@/components/typography";
 import { ArrowRight, Sparkles, Target, Eye } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { CTASection } from "../cta/cta-section";
+
+import { getAboutPageData, type AboutPageData } from "@/api";
+import { AboutPageSkeleton } from "@/components/about-page-skeleton";
+import { TestimonialsSection, TrustSection, CTASection } from "@/components/home";
 
 // Register GSAP plugins
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-interface AboutPageData {
-  introTitle: string;
-  introSubtitle: string;
-  bannerImage: {
-    url: string;
-    altText: string;
-  };
-  heroText: string;
-  companyStory: {
-    title: string;
-    content: string;
-    leftImage: {
-      url: string;
-      altText: string;
-    };
-  };
-  visionBlock: {
-    title: string;
-    content: string;
-    image?: {
-      url: string;
-      altText: string;
-    };
-  };
-  missionBlock: {
-    title: string;
-    content: string;
-    image?: {
-      url: string;
-      altText: string;
-    };
-  };
-}
-
-// Sample data structure (replace with actual API call)
-const aboutData: AboutPageData = {
-  introTitle: "Crafting Excellence in Glass Solutions",
-  introSubtitle:
-    "Transforming spaces with premium glass installations since 2008",
-  bannerImage: {
-    url: "/images/about-banner.jpg",
-    altText: "About Glass Sailing",
-  },
-  heroText:
-    "We are passionate craftsmen dedicated to bringing your vision to life through innovative glass solutions. Our commitment to quality and customer satisfaction has made us the trusted choice for residential and commercial projects across Doha.",
-  companyStory: {
-    title: "Our Journey",
-    content:
-      "Founded in 2008, Glass Sailing has evolved from a small workshop into Qatar's premier glass installation company. Our story is built on three pillars: exceptional craftsmanship, unwavering integrity, and customer-first service. Every project we undertake reflects our dedication to excellence and our passion for transforming ordinary spaces into extraordinary experiences.\n\nWith over 15 years of industry expertise, we've mastered the art of working with glass in all its forms. From elegant shower enclosures to modern glass partitions, our skilled team brings precision and artistry to every installation. We don't just install glass; we create masterpieces that enhance the beauty and functionality of your space.",
-    leftImage: {
-      url: "/images/company-story.jpg",
-      altText: "Our craftsmen at work",
-    },
-  },
-  visionBlock: {
-    title: "Our Vision",
-    content:
-      "To be the region's most innovative and trusted glass solutions provider, setting new standards in quality, design, and customer experience. We envision a future where our craftsmanship inspires and our installations become landmarks of excellence.",
-  },
-  missionBlock: {
-    title: "Our Mission",
-    content:
-      "To deliver exceptional glass solutions that exceed expectations through superior craftsmanship, innovative design, and unwavering commitment to customer satisfaction. We strive to make every project a testament to our passion for perfection.",
-  },
-};
-
 export default function AboutPage() {
   const heroRef = useRef<HTMLDivElement>(null);
   const storyRef = useRef<HTMLDivElement>(null);
   const visionMissionRef = useRef<HTMLDivElement>(null);
+  const [aboutData, setAboutData] = useState<AboutPageData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Hero animation
-      gsap.from(heroRef.current, {
-        opacity: 0,
-        y: 50,
-        duration: 1,
-        ease: "power3.out",
-      });
+    const fetchAboutData = async () => {
+      try {
+        setIsLoading(true);
+        setError(null);
+        const response = await getAboutPageData();
+        console.log("About page API response:", response); // Debug log
+        console.log("About data:", response.data); // Debug log
 
-      // Story section animation
-      gsap.from(storyRef.current, {
-        opacity: 0,
-        y: 100,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: storyRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
+        if (response.success) {
+          // Ensure the data structure includes visionBlock and missionBlock
+          const aboutPageData = response.data;
+          console.log("Vision Block in response:", aboutPageData.visionBlock);
+          console.log("Mission Block in response:", aboutPageData.missionBlock);
 
-      // Vision & Mission animation
-      gsap.from(visionMissionRef.current?.children || [], {
-        opacity: 0,
-        y: 80,
-        stagger: 0.2,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: visionMissionRef.current,
-          start: "top 80%",
-          once: true,
-        },
-      });
-    });
+          setAboutData(aboutPageData);
+        } else {
+          setError(response.message || "Failed to load about page data");
+        }
+      } catch (err) {
+        console.error("Error fetching about data:", err);
+        setError("Failed to load about page data");
+      } finally {
+        setIsLoading(false);
+      }
+    };
 
-    return () => ctx.revert();
+    fetchAboutData();
   }, []);
+
+  // Fallback data for UI consistency while loading or error
+  const fallbackData: AboutPageData = {
+    id: 1,
+    introTitle: "Crafting Excellence in Glass Solutions",
+    introSubtitle:
+      "Transforming spaces with premium glass installations since 2008",
+    heroText:
+      "We are passionate craftsmen dedicated to bringing your vision to life through innovative glass solutions. Our commitment to quality and customer satisfaction has made us the trusted choice for residential and commercial projects across Doha.",
+    companyStory: {
+      id: "1",
+      title: "Our Journey",
+      content:
+        "Founded with a vision to transform spaces with premium glass and aluminium solutions.",
+      isActive: true,
+      createdAt: "",
+      updatedAt: "",
+    },
+    visionBlock: {
+      id: "1",
+      type: "VISION",
+      title: "Our Vision",
+      content:
+        "To be the leading provider of innovative glass and aluminium solutions, transforming spaces with exceptional craftsmanship.",
+      isActive: true,
+      createdAt: "",
+      updatedAt: "",
+    },
+    missionBlock: {
+      id: "2",
+      type: "MISSION",
+      title: "Our Mission",
+      content:
+        "To deliver superior quality glass and aluminium installations that exceed client expectations through innovation, craftsmanship, and exceptional service.",
+      isActive: true,
+      createdAt: "",
+      updatedAt: "",
+    },
+    isActive: true,
+    createdAt: "",
+    updatedAt: "",
+  };
+
+  const dataToUse = aboutData || fallbackData;
+
+  useEffect(() => {
+    if (!isLoading && !error) {
+      const ctx = gsap.context(() => {
+        // Hero animation
+        gsap.from(heroRef.current, {
+          opacity: 0,
+          y: 50,
+          duration: 1,
+          ease: "power3.out",
+        });
+
+        // Story section animation
+        gsap.from(storyRef.current, {
+          opacity: 0,
+          y: 100,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: storyRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        });
+
+        // Vision & Mission animation
+        gsap.from(visionMissionRef.current?.children || [], {
+          opacity: 0,
+          y: 80,
+          stagger: 0.2,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: visionMissionRef.current,
+            start: "top 80%",
+            once: true,
+          },
+        });
+      });
+
+      return () => ctx.revert();
+    }
+  }, [isLoading, error]);
+
+  // Loading state
+  if (isLoading) {
+    return <AboutPageSkeleton />;
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <Typography variant="Bold_H3" className="text-destructive">
+            Error Loading Content
+          </Typography>
+          <Typography variant="Regular_H5" className="text-muted-foreground">
+            {error}
+          </Typography>
+          <Button onClick={() => window.location.reload()}>Try Again</Button>
+        </div>
+      </div>
+    );
+  }
+
+  // Debug console logs
+  console.log("Vision Block:", dataToUse.visionBlock);
+  console.log("Mission Block:", dataToUse.missionBlock);
 
   return (
     <div className="min-h-screen bg-background">
@@ -136,11 +178,14 @@ export default function AboutPage() {
         {/* Background Image */}
         <div className="absolute inset-0">
           <Image
-            src={aboutData.bannerImage.url}
-            alt={aboutData.bannerImage.altText}
+            src={dataToUse.bannerImage?.url || "/images/about-banner.jpg"}
+            alt={dataToUse.bannerImage?.altText || "About Glass Sailing"}
             fill
             className="object-cover"
             priority
+            onError={(e) => {
+              e.currentTarget.src = "/images/about-banner.jpg";
+            }}
           />
           {/* Gradient Overlay */}
           <div className="absolute inset-0 gradient-hero" />
@@ -175,7 +220,7 @@ export default function AboutPage() {
               variant="Bold_H1"
               className="text-5xl md:text-6xl lg:text-7xl text-white mb-6 leading-tight"
             >
-              {aboutData.introTitle}
+              {dataToUse.introTitle}
             </Typography>
 
             {/* Subtitle */}
@@ -183,7 +228,7 @@ export default function AboutPage() {
               variant="Regular_H4"
               className="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl"
             >
-              {aboutData.introSubtitle}
+              {dataToUse.introSubtitle}
             </Typography>
 
             {/* Hero Text */}
@@ -191,7 +236,7 @@ export default function AboutPage() {
               variant="Regular_H5"
               className="text-lg text-white/80 max-w-3xl leading-relaxed"
             >
-              {aboutData.heroText}
+              {dataToUse.heroText}
             </Typography>
           </div>
         </div>
@@ -218,10 +263,19 @@ export default function AboutPage() {
             <div className="relative group">
               <div className="relative aspect-[4/5] rounded-2xl overflow-hidden">
                 <Image
-                  src={aboutData.companyStory.leftImage.url}
-                  alt={aboutData.companyStory.leftImage.altText}
+                  src={
+                    dataToUse.companyStory?.leftImage?.url ||
+                    "/images/company-story.jpg"
+                  }
+                  alt={
+                    dataToUse.companyStory?.leftImage?.altText ||
+                    "Our craftsmen at work"
+                  }
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  onError={(e) => {
+                    e.currentTarget.src = "/images/company-story.jpg";
+                  }}
                 />
                 {/* Image Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
@@ -261,12 +315,12 @@ export default function AboutPage() {
                   variant="Bold_H2"
                   className="text-foreground mb-6 text-4xl md:text-5xl"
                 >
-                  {aboutData.companyStory.title}
+                  {dataToUse.companyStory?.title || "Our Journey"}
                 </Typography>
               </div>
 
               <div className="space-y-4">
-                {aboutData.companyStory.content
+                {(dataToUse.companyStory?.content || "")
                   .split("\n\n")
                   .map((paragraph, index) => (
                     <Typography
@@ -348,7 +402,7 @@ export default function AboutPage() {
                   variant="Bold_H3"
                   className="text-foreground text-3xl"
                 >
-                  {aboutData.visionBlock.title}
+                  {dataToUse.visionBlock?.title || "Our Vision"}
                 </Typography>
 
                 {/* Content */}
@@ -356,7 +410,8 @@ export default function AboutPage() {
                   variant="Regular_H5"
                   className="text-muted-foreground leading-relaxed text-lg"
                 >
-                  {aboutData.visionBlock.content}
+                  {dataToUse.visionBlock?.content ||
+                    "Creating a future where technology enhances human potential and innovation drives positive change."}
                 </Typography>
 
                 {/* Decorative Element */}
@@ -391,7 +446,7 @@ export default function AboutPage() {
                   variant="Bold_H3"
                   className="text-foreground text-3xl"
                 >
-                  {aboutData.missionBlock.title}
+                  {dataToUse.missionBlock?.title || "Our Mission"}
                 </Typography>
 
                 {/* Content */}
@@ -399,7 +454,8 @@ export default function AboutPage() {
                   variant="Regular_H5"
                   className="text-muted-foreground leading-relaxed text-lg"
                 >
-                  {aboutData.missionBlock.content}
+                  {dataToUse.missionBlock?.content ||
+                    "We are committed to delivering cutting-edge solutions that democratize access to advanced technologies and drive sustainable growth through collaborative innovation and ethical practices."}
                 </Typography>
 
                 {/* Decorative Element */}
@@ -409,6 +465,18 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      {/* Trusted Section */}
+      <TrustSection />
+
+      {/* CTA Section */}
+      <CTASection />
+
+      {/* Testimonials Section */}
+      <TestimonialsSection
+        title="What Our Clients Say"
+        subtitle="Join thousands of satisfied customers who have transformed their business with our solutions"
+        badge="Testimonials"
+      />
     </div>
   );
 }
