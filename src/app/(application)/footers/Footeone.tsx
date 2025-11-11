@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
+import Image from "next/image";
 import { Typography } from "@/components/typography";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -25,11 +26,26 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useSettings } from "../../../hooks/useSettings";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Footer = () => {
   const footerRef = useRef<HTMLElement>(null);
+  const { data: settings, isLoading } = useSettings();
+
+  // Default values as fallback
+  const siteTitle = settings?.siteTitle || "";
+  const siteDescription = settings?.siteDescription || "";
+  const contactAddress = settings?.officeAddress || "";
+  const contactPhone = settings?.contactPhone || "";
+  const contactEmail = settings?.contactEmail || "";
+  const contactWhatsApp = settings?.contactWhatsApp || "";
+  const businessHours = settings?.businessHours?.openingText && settings?.businessHours?.closeText
+    ? `${settings.businessHours.openingText}\n${settings.businessHours.closeText}`
+    : "";
+  const logoImage = settings?.logoImage;
+  const socialMediaLinks = settings?.socialMediaLinks;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -120,12 +136,110 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { Icon: Facebook, href: "#", label: "Facebook" },
-    { Icon: Instagram, href: "#", label: "Instagram" },
-    { Icon: Twitter, href: "#", label: "Twitter" },
-    { Icon: Linkedin, href: "#", label: "LinkedIn" },
-    { Icon: Youtube, href: "#", label: "YouTube" },
+    { Icon: Facebook, href: socialMediaLinks?.facebook || "", label: "Facebook" },
+    { Icon: Instagram, href: socialMediaLinks?.instagram || "", label: "Instagram" },
+    { Icon: Twitter, href: socialMediaLinks?.twitter || "", label: "Twitter" },
+    { Icon: Linkedin, href: socialMediaLinks?.linkedin || "", label: "LinkedIn" },
+    { Icon: Youtube, href: "", label: "YouTube" },
   ];
+
+  // Skeleton loading state
+  if (isLoading) {
+    return (
+      <footer className="relative bg-card border-t border-border overflow-hidden">
+        {/* Decorative gradient orb skeleton */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-primary/10 via-transparent to-transparent rounded-full blur-3xl animate-pulse"></div>
+        
+        <div className="container mx-auto px-4 py-12 relative z-10">
+          <div className="animate-pulse space-y-8">
+            {/* Header skeleton */}
+            <div className="text-center space-y-4">
+              <div className="h-10 w-40 mx-auto bg-muted rounded-full"></div>
+              <div className="h-6 w-64 mx-auto bg-muted rounded-lg"></div>
+            </div>
+            
+            {/* About section skeleton */}
+            <div className="text-center max-w-2xl mx-auto space-y-3">
+              <div className="h-5 w-32 mx-auto bg-muted rounded-lg"></div>
+              <div className="space-y-2">
+                <div className="h-4 bg-muted rounded-full w-full"></div>
+                <div className="h-4 bg-muted rounded-full w-5/6 mx-auto"></div>
+                <div className="h-4 bg-muted rounded-full w-4/6 mx-auto"></div>
+              </div>
+            </div>
+            
+            {/* Footer sections skeleton */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+              <div className="space-y-4">
+                <div className="h-6 w-32 bg-muted rounded-lg"></div>
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-5 h-5 bg-muted rounded-md"></div>
+                    <div className="h-3 bg-muted rounded-full w-32"></div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <div className="w-5 h-5 bg-muted rounded-md"></div>
+                    <div className="h-3 bg-muted rounded-full w-36"></div>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div className="h-6 w-32 bg-muted rounded-lg"></div>
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-5 h-5 bg-muted rounded-md"></div>
+                    <div className="h-3 bg-muted rounded-full w-28"></div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <div className="w-5 h-5 bg-muted rounded-md"></div>
+                    <div className="h-3 bg-muted rounded-full w-40"></div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <div className="w-5 h-5 bg-muted rounded-md"></div>
+                    <div className="h-3 bg-muted rounded-full w-24"></div>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div className="h-6 w-32 bg-muted rounded-lg"></div>
+                <div className="space-y-3">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-5 h-5 bg-muted rounded-md"></div>
+                    <div className="h-3 bg-muted rounded-full w-32"></div>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div className="h-6 w-32 bg-muted rounded-lg"></div>
+                <div className="space-y-3">
+                  {/* Business hours skeleton */}
+                  <div className="flex items-center space-x-3">
+                    <div className="w-5 h-5 bg-muted rounded-md"></div>
+                    <div className="h-3 bg-muted rounded-full w-32"></div>
+                  </div>
+                  {/* Social media icons skeleton */}
+                  <div className="flex space-x-2">
+                    <div className="w-8 h-8 bg-muted rounded-full"></div>
+                    <div className="w-8 h-8 bg-muted rounded-full"></div>
+                    <div className="w-8 h-8 bg-muted rounded-full"></div>
+                    <div className="w-8 h-8 bg-muted rounded-full"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Bottom bar skeleton */}
+            <div className="border-t pt-6 mt-8">
+              <div className="flex flex-col md:flex-row justify-between items-center">
+                <div className="h-4 bg-muted rounded-md w-64 mb-4 md:mb-0"></div>
+                <div className="h-4 bg-muted rounded-md w-48"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer
@@ -173,14 +287,28 @@ const Footer = () => {
             {/* Logo */}
             <div className="flex items-center space-x-3">
               <div className="relative">
-                <div className="w-12 h-12 rounded-xl gradient-primary flex items-center justify-center shadow-lg">
-                  <Typography
-                    variant="Bold_H4"
-                    className="text-primary-foreground"
-                  >
-                    GS
-                  </Typography>
-                </div>
+                {logoImage ? (
+                  <div className="relative w-12 h-12 rounded-xl shadow-lg">
+                    <Image
+                      src={logoImage.url}
+                      alt={logoImage.altText || siteTitle}
+                      fill
+                      className="object-contain rounded-xl"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative">
+                    <div className="w-12 h-12 rounded-xl gradient-primary flex items-center justify-center shadow-lg">
+                      <Typography
+                        variant="Bold_H4"
+                        className="text-primary-foreground"
+                      >
+                        GS
+                      </Typography>
+                    </div>
+                    <Sparkles className="absolute -top-1 -right-1 w-4 h-4 text-primary animate-pulse" />
+                  </div>
+                )}
                 <Sparkles className="absolute -top-1 -right-1 w-4 h-4 text-primary animate-pulse" />
               </div>
               <div>
@@ -188,7 +316,7 @@ const Footer = () => {
                   variant="Bold_H4"
                   className="bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-transparent"
                 >
-                  Glass Sailing
+                  {siteTitle}
                 </Typography>
                 <Typography
                   variant="Regular_H7"
@@ -204,9 +332,7 @@ const Footer = () => {
               variant="Regular_H6"
               className="text-muted-foreground leading-relaxed"
             >
-              Professional glass, aluminium, and UPVC installation services in
-              Qatar. Quality craftsmanship with guaranteed satisfaction and
-              competitive prices.
+              {siteDescription}
             </Typography>
 
             {/* Social Icons */}
@@ -291,11 +417,9 @@ const Footer = () => {
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
                 <Typography
                   variant="Regular_H6"
-                  className="text-muted-foreground group-hover:text-foreground transition-colors"
+                  className="text-muted-foreground group-hover:text-foreground transition-colors whitespace-pre-line"
                 >
-                  Building 23, Street 850
-                  <br />
-                  Al Wakrah, Doha, Qatar
+                  {contactAddress}
                 </Typography>
               </li>
               <li className="flex items-start gap-2 group cursor-pointer">
@@ -304,7 +428,7 @@ const Footer = () => {
                   variant="Regular_H6"
                   className="text-muted-foreground group-hover:text-foreground transition-colors"
                 >
-                  +974 5555 1234
+                  {contactPhone}
                 </Typography>
               </li>
               <li className="flex items-start gap-2 group cursor-pointer">
@@ -313,7 +437,7 @@ const Footer = () => {
                   variant="Regular_H6"
                   className="text-muted-foreground group-hover:text-foreground transition-colors"
                 >
-                  +974 5555 5678 (WhatsApp)
+                  {contactWhatsApp} (WhatsApp)
                 </Typography>
               </li>
               <li className="flex items-start gap-2 group cursor-pointer">
@@ -322,18 +446,16 @@ const Footer = () => {
                   variant="Regular_H6"
                   className="text-muted-foreground group-hover:text-foreground transition-colors"
                 >
-                  info@glasssailing.qa
+                  {contactEmail}
                 </Typography>
               </li>
               <li className="flex items-start gap-2">
                 <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
                 <Typography
                   variant="Regular_H6"
-                  className="text-muted-foreground"
+                  className="text-muted-foreground whitespace-pre-line"
                 >
-                  Sat - Thu: 8AM - 6PM
-                  <br />
-                  Friday: Closed
+                  {businessHours}
                 </Typography>
               </li>
             </ul>
@@ -374,7 +496,7 @@ const Footer = () => {
             variant="Regular_H6"
             className="text-muted-foreground text-center md:text-left"
           >
-            © {currentYear} Glass Sailing. All rights reserved.
+            © {currentYear} {siteTitle}. All rights reserved.
           </Typography>
 
           <div className="flex flex-wrap items-center gap-4 text-center">

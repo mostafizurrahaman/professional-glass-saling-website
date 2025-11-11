@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
+import Image from "next/image";
 import { Typography } from "@/components/typography";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -28,11 +29,24 @@ import {
   Heart,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useSettings } from "../../../../hooks/useSettings";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const FooterModern = () => {
   const footerRef = useRef<HTMLElement>(null);
+  const { data: settings, isLoading } = useSettings();
+
+  // Default values as fallback
+  const siteTitle = settings?.siteTitle || "";
+  const siteDescription = settings?.siteDescription || "";
+  const contactPhone = settings?.contactPhone || "";
+  const contactEmail = settings?.contactEmail || "";
+  const contactWhatsApp = settings?.contactWhatsApp || "";
+  const businessHours = settings?.businessHours?.openingText && settings?.businessHours?.closeText
+    ? `${settings.businessHours.openingText}\n${settings.businessHours.closeText}`
+    : "";
+  const logoImage = settings?.logoImage;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -88,25 +102,74 @@ const FooterModern = () => {
     {
       icon: Phone,
       title: "Call Us",
-      content: "+974 5555 1234",
-      action: "tel:+9745551234",
+      content: contactPhone,
+      action: `tel:${contactPhone.replace(/[^\d+]/g, "")}`,
       color: "from-primary/20 to-primary/5",
     },
     {
       icon: MessageSquare,
       title: "WhatsApp",
-      content: "+974 5555 5678",
-      action: "https://wa.me/9745555678",
+      content: contactWhatsApp,
+      action: `https://wa.me/${contactWhatsApp.replace(/[^\d+]/g, "")}`,
       color: "from-accent/20 to-accent/5",
     },
     {
       icon: Mail,
       title: "Email Us",
-      content: "info@glasssailing.qa",
-      action: "mailto:info@glasssailing.qa",
+      content: contactEmail,
+      action: `mailto:${contactEmail}`,
       color: "from-secondary/20 to-secondary/5",
     },
   ];
+
+  // Skeleton loading state
+  if (isLoading) {
+    return (
+      <footer className="relative bg-background overflow-hidden">
+        <div className="relative pt-32 pb-16 gradient-hero">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              {/* Badge skeleton */}
+              <div className="mb-4 h-8 w-40 mx-auto bg-background/20 rounded-full animate-pulse" />
+              
+              {/* Title skeleton */}
+              <div className="mb-4 h-12 w-96 mx-auto bg-background/20 rounded-lg animate-pulse" />
+              
+              {/* Description skeleton */}
+              <div className="mb-8">
+                <div className="h-6 w-2/3 mx-auto bg-background/20 rounded-lg animate-pulse mb-2" />
+                <div className="h-6 w-1/2 mx-auto bg-background/20 rounded-lg animate-pulse" />
+              </div>
+
+              {/* Button skeleton */}
+              <div className="h-14 w-48 mx-auto bg-background/20 rounded-lg animate-pulse" />
+            </div>
+
+            {/* Contact cards skeleton */}
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="bg-card/80 backdrop-blur-sm border border-border/20 rounded-xl p-6">
+                  <div className="flex items-center space-x-4 mb-4">
+                    <div className="w-10 h-10 bg-primary/20 rounded-lg animate-pulse" />
+                    <div>
+                      <div className="h-5 w-20 bg-background/20 rounded-md animate-pulse mb-1" />
+                      <div className="h-4 w-32 bg-background/20 rounded-md animate-pulse" />
+                    </div>
+                  </div>
+                  <div className="h-10 w-full bg-background/20 rounded-md animate-pulse" />
+                </div>
+              ))}
+            </div>
+
+            {/* Wave skeleton */}
+            <div className="absolute bottom-0 left-0 right-0">
+              <div className="h-16 w-full bg-background/10 animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer ref={footerRef} className="relative bg-background overflow-hidden">

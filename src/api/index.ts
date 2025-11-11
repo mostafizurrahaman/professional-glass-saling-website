@@ -6,6 +6,7 @@ export * from "./testimonials.api";
 export * from "./contact.api";
 export * from "./gallery.api";
 export * from "./about.api";
+export * from "./settings.api";
 
 // Export all types
 export * from "./types";

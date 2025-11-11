@@ -9,11 +9,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ContactInfoCard } from "@/components/cards";
 import { Phone, MessageSquare, Mail, ArrowRight, Sparkles } from "lucide-react";
+import { useSettings } from "@/hooks";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function CTASection() {
   const footerRef = useRef<HTMLElement>(null);
+  const { data: settings, isLoading } = useSettings();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -58,25 +60,69 @@ export function CTASection() {
     {
       icon: Phone,
       title: "Call Us",
-      content: "+974 5555 1234",
-      action: "tel:+9745551234",
+      content: settings?.contactPhone || "",
+      action: settings?.contactPhone ? `tel:${settings.contactPhone.replace(/\s/g, "")}` : "",
       color: "from-primary/20 to-primary/5",
     },
     {
       icon: MessageSquare,
       title: "WhatsApp",
-      content: "+974 5555 5678",
-      action: "https://wa.me/9745555678",
+      content: settings?.contactWhatsApp || "",
+      action: settings?.contactWhatsApp ? `https://wa.me/${settings.contactWhatsApp.replace(/\D/g, "")}` : "",
       color: "from-accent/20 to-accent/5",
     },
     {
       icon: Mail,
       title: "Email Us",
-      content: "info@glasssailing.qa",
-      action: "mailto:info@glasssailing.qa",
+      content: settings?.contactEmail || "",
+      action: settings?.contactEmail ? `mailto:${settings.contactEmail}` : "",
       color: "from-secondary/20 to-secondary/5",
     },
   ];
+
+  // Skeleton loading state
+  if (isLoading) {
+    return (
+      <footer className="relative bg-background overflow-hidden">
+        <div className="relative pt-32 pb-16 gradient-hero">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              {/* Badge skeleton */}
+              <div className="mb-4 h-8 w-40 mx-auto bg-background/20 rounded-full animate-pulse" />
+              
+              {/* Title skeleton */}
+              <div className="mb-4 h-12 w-96 mx-auto bg-background/20 rounded-lg animate-pulse" />
+              
+              {/* Description skeleton */}
+              <div className="mb-8">
+                <div className="h-6 w-2/3 mx-auto bg-background/20 rounded-lg animate-pulse mb-2" />
+                <div className="h-6 w-1/2 mx-auto bg-background/20 rounded-lg animate-pulse" />
+              </div>
+
+              {/* Button skeleton */}
+              <div className="h-14 w-48 mx-auto bg-background/20 rounded-lg animate-pulse" />
+            </div>
+
+            {/* Contact cards skeleton */}
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              {[1, 2, 3].map((i) => (
+                <div key={i} className="bg-card/80 backdrop-blur-sm border border-border/20 rounded-lg p-6">
+                  <div className="flex items-center space-x-4 mb-4">
+                    <div className="w-10 h-10 bg-primary/20 rounded-lg animate-pulse" />
+                    <div>
+                      <div className="h-5 w-20 bg-background/20 rounded-md animate-pulse mb-1" />
+                      <div className="h-4 w-32 bg-background/20 rounded-md animate-pulse" />
+                    </div>
+                  </div>
+                  <div className="h-10 w-full bg-background/20 rounded-md animate-pulse" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer ref={footerRef} className="relative bg-background overflow-hidden">
@@ -98,8 +144,7 @@ export function CTASection() {
               variant="Regular_H5"
               className="text-primary-foreground/90 max-w-2xl mx-auto mb-8"
             >
-              Get professional glass, aluminium, and UPVC solutions with free
-              consultation
+              {settings?.siteDescription || ""}
             </Typography>
 
             {/* CTA Button with Pulse Effect */}

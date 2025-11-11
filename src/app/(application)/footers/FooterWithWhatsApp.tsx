@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
+import Image from "next/image";
 import { Typography } from "@/components/typography";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -26,11 +27,28 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import IcoLogo from "@/assets/icons/ico-logo";
+import { useSettings } from "../../../hooks/useSettings";
+import { FooterSkeleton } from "@/components/sekeletons/footer-sekeleton";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const FooterWhatsApp = () => {
   const footerRef = useRef<HTMLElement>(null);
+  const { data: settings, isLoading } = useSettings();
+
+  // Default values as fallback
+  const siteTitle = settings?.siteTitle || "";
+  const siteDescription = settings?.siteDescription || "";
+  const contactAddress = settings?.officeAddress || "";
+  const contactPhone = settings?.contactPhone || "";
+  const contactEmail = settings?.contactEmail || "";
+  const contactWhatsApp = settings?.contactWhatsApp || "";
+  const businessHours =
+    settings?.businessHours?.openingText && settings?.businessHours?.closeText
+      ? `${settings.businessHours.openingText}\n${settings.businessHours.closeText}`
+      : "";
+  const logoImage = settings?.logoImage;
+  const socialMediaLinks = settings?.socialMediaLinks;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -128,7 +146,7 @@ const FooterWhatsApp = () => {
   }, []);
 
   const currentYear = new Date().getFullYear();
-  const whatsappNumber = "+9745555678"; // Replace with actual number
+  const whatsappNumber = contactWhatsApp.replace(/[^\d+]/g, "");
   const whatsappMessage = "Hello! I'm interested in your services.";
 
   const quickLinks = [
@@ -150,11 +168,23 @@ const FooterWhatsApp = () => {
   ];
 
   const socialLinks = [
-    { Icon: Facebook, href: "#", label: "Facebook" },
-    { Icon: Instagram, href: "#", label: "Instagram" },
-    { Icon: Twitter, href: "#", label: "Twitter" },
-    { Icon: Linkedin, href: "#", label: "LinkedIn" },
-    { Icon: Youtube, href: "#", label: "YouTube" },
+    {
+      Icon: Facebook,
+      href: socialMediaLinks?.facebook || "",
+      label: "Facebook",
+    },
+    {
+      Icon: Instagram,
+      href: socialMediaLinks?.instagram || "#",
+      label: "Instagram",
+    },
+    { Icon: Twitter, href: socialMediaLinks?.twitter || "#", label: "Twitter" },
+    {
+      Icon: Linkedin,
+      href: socialMediaLinks?.linkedin || "#",
+      label: "LinkedIn",
+    },
+    // { Icon: Youtube, href: "#", label: "YouTube" },
   ];
 
   const handleWhatsAppClick = () => {
@@ -164,6 +194,11 @@ const FooterWhatsApp = () => {
     )}?text=${encodeURIComponent(whatsappMessage)}`;
     window.open(url, "_blank");
   };
+
+  // Skeleton loading state
+  if (isLoading) {
+    return <FooterSkeleton />;
+  }
 
   return (
     <footer
@@ -178,15 +213,24 @@ const FooterWhatsApp = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4">
           {/* Company Info - Spans 2 columns on lg */}
           <div className="footer-section lg:col-span-2 space-y-4">
-            <IcoLogo />
+            {logoImage ? (
+              <div className="relative w-32 h-12">
+                <Image
+                  src={logoImage.url}
+                  alt={logoImage.altText || siteTitle}
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            ) : (
+              <IcoLogo />
+            )}
             {/* Tagline */}
             <Typography
               variant="Regular_H6"
-              className="text-muted-foreground leading-relaxed"
+              className="text-muted-foreground leading-relaxed max-w-md"
             >
-              Professional glass, aluminium, and UPVC installation services in
-              Qatar. Quality craftsmanship with guaranteed satisfaction and
-              competitive prices.
+              {siteDescription}
             </Typography>
 
             {/* Social Icons */}
@@ -271,11 +315,9 @@ const FooterWhatsApp = () => {
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
                 <Typography
                   variant="Regular_H6"
-                  className="text-muted-foreground group-hover:text-foreground transition-colors"
+                  className="text-muted-foreground group-hover:text-foreground transition-colors whitespace-pre-line"
                 >
-                  Building 23, Street 850
-                  <br />
-                  Al Wakrah, Doha, Qatar
+                  {contactAddress}
                 </Typography>
               </li>
               <li className="flex items-start gap-2 group cursor-pointer">
@@ -284,7 +326,7 @@ const FooterWhatsApp = () => {
                   variant="Regular_H6"
                   className="text-muted-foreground group-hover:text-foreground transition-colors"
                 >
-                  +974 5555 1234
+                  {contactPhone}
                 </Typography>
               </li>
               <li
@@ -296,7 +338,7 @@ const FooterWhatsApp = () => {
                   variant="Regular_H6"
                   className="text-muted-foreground group-hover:text-foreground transition-colors"
                 >
-                  +974 5555 5678 (WhatsApp)
+                  {contactWhatsApp} (WhatsApp)
                 </Typography>
               </li>
               <li className="flex items-start gap-2 group cursor-pointer">
@@ -305,18 +347,16 @@ const FooterWhatsApp = () => {
                   variant="Regular_H6"
                   className="text-muted-foreground group-hover:text-foreground transition-colors"
                 >
-                  info@glasssailing.qa
+                  {contactEmail}
                 </Typography>
               </li>
               <li className="flex items-start gap-2">
                 <Clock className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
                 <Typography
                   variant="Regular_H6"
-                  className="text-muted-foreground"
+                  className="text-muted-foreground whitespace-pre-line"
                 >
-                  Sat - Thu: 8AM - 6PM
-                  <br />
-                  Friday: Closed
+                  {businessHours}
                 </Typography>
               </li>
             </ul>
@@ -331,7 +371,7 @@ const FooterWhatsApp = () => {
             variant="Regular_H6"
             className="text-muted-foreground text-center md:text-left"
           >
-            © {currentYear} Glass Sailing. All rights reserved.
+            © {currentYear} {siteTitle}. All rights reserved.
           </Typography>
 
           <div className="flex flex-wrap items-center gap-4 text-center">

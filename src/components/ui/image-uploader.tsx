@@ -239,7 +239,7 @@ export function MultipleImageUpload({
 
   return (
     <div className="space-y-4">
-      <Typography variant="SemiBold_H4" className="text-foreground">
+      <Typography variant="SemiBold_H6" className="text-foreground">
         {title}
       </Typography>
 
@@ -306,7 +306,10 @@ export function MultipleImageUpload({
                     <div className="relative w-full h-24 rounded-lg overflow-hidden">
                       <Skeleton className="absolute inset-0 w-full h-full" />
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <Typography variant="Regular_H7" className="text-muted-foreground">
+                        <Typography
+                          variant="Regular_H7"
+                          className="text-muted-foreground"
+                        >
                           Uploading...
                         </Typography>
                       </div>

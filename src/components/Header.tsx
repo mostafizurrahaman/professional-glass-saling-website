@@ -22,7 +22,7 @@ const Header = () => {
     { name: "About", path: "/about-us" },
     { name: "Services", path: "/all-categories" },
     { name: "Gallery", path: "/gallery" },
-    { name: "Contact", path: "/contact" },
+    { name: "Contact", path: "/contact-us" },
   ];
 
   const isActive = (path: string) => pathname === path;

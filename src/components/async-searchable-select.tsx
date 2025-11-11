@@ -179,17 +179,20 @@ export function AsyncSearchableSelect({
   }, [open, searchQuery, fetchOptionsMemoized, debounceMs]);
 
   const selectedLabel = React.useMemo(() => {
-    return options.find((opt) => opt.value === value)?.label || value;
+    console.log('AsyncSearchableSelect - selectedLabel calculation:', { value, options });
+    const foundLabel = options.find((opt) => opt.value === value)?.label || value;
+    console.log('AsyncSearchableSelect - foundLabel:', foundLabel);
+    return foundLabel;
   }, [options, value]);
 
   const handleSelect = React.useCallback(
     (currentValue: string) => {
-      const newValue = currentValue === value ? "" : currentValue;
-      onValueChange?.(newValue);
+      console.log('Selecting value:', currentValue); // Debug log
+      onValueChange?.(currentValue);
       setOpen(false);
       setSearchQuery("");
     },
-    [value, onValueChange]
+    [onValueChange]
   );
 
   return (
@@ -237,10 +240,13 @@ export function AsyncSearchableSelect({
             {!loading && options.length > 0 && (
               <CommandGroup>
                 {options.map((option) => (
-                  <CommandItem
+                  <div
                     key={option.value}
-                    value={option.value}
-                    onSelect={() => handleSelect(option.value)}
+                    className={`px-2 py-1.5 text-sm cursor-pointer hover:bg-accent hover:text-accent-foreground rounded-sm flex items-center ${value === option.value ? 'bg-accent text-accent-foreground' : ''}`}
+                    onClick={() => {
+                      console.log('Clicking option:', option.value); // Debug log
+                      handleSelect(option.value);
+                    }}
                   >
                     <Check
                       className={cn(
@@ -249,7 +255,7 @@ export function AsyncSearchableSelect({
                       )}
                     />
                     {option.label}
-                  </CommandItem>
+                  </div>
                 ))}
               </CommandGroup>
             )}

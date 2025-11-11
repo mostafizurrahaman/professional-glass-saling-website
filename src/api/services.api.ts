@@ -27,6 +27,8 @@ export const getAllServices = async (
     ? `/services?${searchParams.toString()}`
     : "/services";
 
+  console.log('Making request to:', url);
   const response = await axiosInstance.get<GetAllServicesResponse>(url);
+  console.log('Services API response:', response.data);
   return response.data;
 };

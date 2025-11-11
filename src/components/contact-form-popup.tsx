@@ -114,11 +114,7 @@ export function ContactFormPopup({
           <DialogTitle className="text-2xl font-bold">
             Request Service
           </DialogTitle>
-          <DialogClose asChild>
-            <Button variant="ghost" size="icon" className="shrink-0">
-              <X className="h-5 w-5" />
-            </Button>
-          </DialogClose>
+         
         </DialogHeader>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
