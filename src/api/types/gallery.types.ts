@@ -5,7 +5,7 @@ export type GalleryCategory =
   | "WINDOWS"
   | "UPVC";
 
-export interface Image {
+export interface GalleryImage {
   id: string;
   url: string;
   publicId: string;
@@ -23,7 +23,7 @@ export interface Gallery {
   imageId: string;
   createdAt: string;
   updatedAt?: string;
-  image?: Image;
+  image?: GalleryImage;
 }
 
 export interface GetAllGalleriesParams {

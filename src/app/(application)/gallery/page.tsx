@@ -5,6 +5,11 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getAllGalleries, type GalleryCategory } from "@/api";
 import Image from "next/image";
+import {
+  CTASection,
+  TestimonialsSection,
+  TrustSection,
+} from "@/components/home";
 
 const galleryCategoryOptions: {
   value: GalleryCategory | "all";
@@ -189,18 +194,18 @@ const Gallery = () => {
         </div>
       </section>
 
+      {/* Trusted Section */}
+      <TrustSection />
+
       {/* CTA Section */}
-      <section className="py-20 bg-card">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-4">Inspired by Our Work?</h2>
-          <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Let us create something beautiful for your space too
-          </p>
-          <Button size="lg" className="gradient-primary text-white border-0">
-            Get Your Free Quote
-          </Button>
-        </div>
-      </section>
+      <CTASection />
+
+      {/* Testimonials Section */}
+      <TestimonialsSection
+        title="What Our Clients Say"
+        subtitle="Join thousands of satisfied customers who have transformed their business with our solutions"
+        badge="Testimonials"
+      />
     </div>
   );
 };

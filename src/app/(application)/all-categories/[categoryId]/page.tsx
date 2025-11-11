@@ -9,11 +9,9 @@ import {
   ArrowUpDown,
   ChevronsLeft,
   ChevronsRight,
-  TrendingUp,
-  Star,
-  Zap,
 } from "lucide-react";
 import { ServiceItemCard } from "@/components/cards";
+import { ContactFormPopup } from "@/components/contact-form-popup";
 import { Typography } from "@/components/typography";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,11 +23,15 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Card } from "@/components/ui/card";
+
 import { useServices } from "@/hooks";
 import { Service } from "@/api";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
+import {
+  CTASection,
+  TestimonialsSection,
+  TrustSection,
+} from "@/components/home";
 
 // Sort options matching backend API fields
 const sortOptions = [
@@ -54,6 +56,10 @@ const CategoryServicesPage = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(12);
   const [sortBy, setSortBy] = useState("createdAt-desc");
+  const [isContactFormOpen, setIsContactFormOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<Service | undefined>(
+    undefined
+  );
 
   // Filters
   const [isPremium, setIsPremium] = useState<boolean | undefined>(undefined);
@@ -126,6 +132,11 @@ const CategoryServicesPage = () => {
     setIsPremium(undefined);
     setIsActive(true);
     setSortBy("createdAt-desc");
+  };
+
+  const handleBuyNow = (service: Service) => {
+    setSelectedService(service);
+    setIsContactFormOpen(true);
   };
 
   const activeFiltersCount =
@@ -360,7 +371,7 @@ const CategoryServicesPage = () => {
                         isPremium={service.isPremium}
                         badge={service.isPremium ? "Premium" : undefined}
                         serviceAddons={service.serviceAddons}
-                        onBuyNow={() => {}}
+                        onBuyNow={() => handleBuyNow(service)}
                         onContactUs={() => {
                           router.push(`/contact-us`);
                         }}
@@ -520,6 +531,26 @@ const CategoryServicesPage = () => {
           </div>
         </div>
       </section>
+
+      {/* Trusted Section */}
+      <TrustSection />
+
+      {/* CTA Section */}
+      <CTASection />
+
+      {/* Testimonials Section */}
+      <TestimonialsSection
+        title="What Our Clients Say"
+        subtitle="Join thousands of satisfied customers who have transformed their business with our solutions"
+        badge="Testimonials"
+      />
+
+      {/* Contact Form Popup */}
+      <ContactFormPopup
+        isOpen={isContactFormOpen}
+        onClose={() => setIsContactFormOpen(false)}
+        selectedService={selectedService}
+      />
     </div>
   );
 };

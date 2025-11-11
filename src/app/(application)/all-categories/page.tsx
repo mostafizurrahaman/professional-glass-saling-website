@@ -27,6 +27,11 @@ import { useCategories } from "@/hooks";
 import { Category } from "@/api";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
+import {
+  CTASection,
+  TestimonialsSection,
+  TrustSection,
+} from "@/components/home";
 // View modes
 type ViewMode = "grid" | "list";
 
@@ -672,6 +677,19 @@ const AllCategories = () => {
           </div>
         </div>
       </section>
+
+      {/* Trusted Section */}
+      <TrustSection />
+
+      {/* CTA Section */}
+      <CTASection />
+
+      {/* Testimonials Section */}
+      <TestimonialsSection
+        title="What Our Clients Say"
+        subtitle="Join thousands of satisfied customers who have transformed their business with our solutions"
+        badge="Testimonials"
+      />
     </div>
   );
 };
