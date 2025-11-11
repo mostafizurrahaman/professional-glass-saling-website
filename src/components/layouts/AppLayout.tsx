@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Header from "@/components/Header";
 
 import { ReactNode } from "react";
-import Footer from "@/app/(application)/footers/Footeone";
+
 import FooterWhatsApp from "@/app/(application)/footers/FooterWithWhatsApp";
 
 const queryClient = new QueryClient();
@@ -22,7 +22,7 @@ export default function RootLayoutClient({
         <Sonner />
         <div className="min-h-screen flex flex-col">
           <Header />
-          <main className="flex-1 pt-16">{children}</main>
+          <main className="flex-1 pt-[100px]">{children}</main>
           {/* <Footer /> */}
           <FooterWhatsApp />
         </div>

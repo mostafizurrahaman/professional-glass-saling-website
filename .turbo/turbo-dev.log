@@ -357,3 +357,301 @@ Import traces:
  GET /all-categories/9b1f4207-d537-41c4-a035-646929f043fe 200 in 80ms
  ✓ Compiled in 117ms
  ✓ Compiled in 128ms
+ ✓ Compiled in 77ms
+ ✓ Compiled in 97ms
+ GET /contact-us 200 in 196ms
+ ✓ Compiled in 495ms
+ ✓ Compiled in 365ms
+ ✓ Compiled in 144ms
+ ✓ Compiled in 107ms
+ ✓ Compiled in 128ms
+ ✓ Compiled in 104ms
+ ✓ Compiled in 84ms
+ ✓ Compiled in 106ms
+ ✓ Compiled in 83ms
+ ✓ Compiled in 115ms
+ GET /contact-us 200 in 464ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 261ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ ✓ Compiled in 143ms
+ ✓ Compiled in 111ms
+ ✓ Compiled in 103ms
+ ✓ Compiled in 105ms
+ ✓ Compiled in 100ms
+ ✓ Compiled in 90ms
+ ✓ Compiled in 99ms
+ ✓ Compiled in 79ms
+ ✓ Compiled in 91ms
+ ✓ Compiled in 82ms
+ ✓ Compiled in 84ms
+ GET /contact-us 200 in 592ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 282ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ ✓ Compiled in 221ms
+ GET /contact-us 200 in 512ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 259ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /contact-us 200 in 142ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 269ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /contact-us 200 in 155ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 268ms
+ GET /contact-us 200 in 131ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 267ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /contact-us 200 in 172ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 257ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ ✓ Compiled in 471ms
+ ✓ Compiled in 312ms
+ ✓ Compiled in 131ms
+ ✓ Compiled in 108ms
+ GET / 200 in 92ms
+ ✓ Compiled /about-us in 433ms
+ GET /about-us 200 in 495ms
+ GET /all-categories 200 in 79ms
+ GET /gallery 200 in 64ms
+ GET /contact-us 200 in 137ms
+ GET /get-quotation 404 in 65ms
+ GET /get-quotation 404 in 130ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ ✓ Compiled in 103ms
+ ✓ Compiled in 89ms
+ ✓ Compiled in 83ms
+ ✓ Compiled in 81ms
+ ✓ Compiled in 80ms
+ ✓ Compiled in 81ms
+ ✓ Compiled in 84ms
+ ✓ Compiled in 142ms
+ ✓ Compiled in 78ms
+ ✓ Compiled in 94ms
+ ✓ Compiled in 82ms
+ ✓ Compiled in 83ms
+ ✓ Compiled in 76ms
+ ✓ Compiled in 102ms
+ ✓ Compiled in 119ms
+ ✓ Compiled in 80ms
+ ✓ Compiled in 85ms
+ ✓ Compiled in 76ms
+ GET /get-quotation 404 in 193ms
+ GET /get-quotation 404 in 330ms
+ GET /get-quotation 404 in 112ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 268ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /get-quotation 404 in 55ms
+ GET /get-quotation 404 in 105ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /contact-us 200 in 61ms
+ GET /get-quotation 404 in 63ms
+ GET /get-quotation 404 in 122ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /get-quotation 404 in 113ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 271ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /get-quotation 404 in 51ms
+ GET /get-quotation 404 in 118ms
+ GET /get-quotation 404 in 49ms
+ GET /get-quotation 404 in 118ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /get-quotation 404 in 59ms
+ GET /get-quotation 404 in 130ms
+ GET /get-quotation 404 in 55ms
+ GET /get-quotation 404 in 133ms
+ GET /get-quotation 404 in 50ms
+ GET /get-quotation 404 in 135ms
+ GET /get-quotation 404 in 72ms
+ GET /get-quotation 404 in 194ms
+ GET /get-quotation 404 in 54ms
+ GET /get-quotation 404 in 120ms
+ GET /get-quotation 404 in 60ms
+ GET /get-quotation 404 in 138ms
+ GET /get-quotation 404 in 62ms
+ GET /get-quotation 404 in 117ms
+ GET /get-quotation 404 in 50ms
+ GET /get-quotation 404 in 135ms
+ GET /get-quotation 404 in 51ms
+ GET /get-quotation 404 in 129ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /contact-us 200 in 240ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 272ms
+ GET /get-quotation 404 in 58ms
+ GET /get-quotation 404 in 138ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /get-quotation 404 in 55ms
+ GET /get-quotation 404 in 153ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /get-quotation 404 in 49ms
+ GET /get-quotation 404 in 108ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ ✓ Compiled in 94ms
+ ✓ Compiled in 86ms
+ ✓ Compiled in 91ms
+ ✓ Compiled in 82ms
+ ✓ Compiled in 111ms
+ ✓ Compiled in 102ms
+ ✓ Compiled in 103ms
+ GET /contact-us 200 in 206ms
+ GET / 200 in 61ms
+ ✓ Compiled in 99ms
+ ✓ Compiled in 102ms
+ ✓ Compiled in 189ms
+ ✓ Compiled in 103ms
+ ✓ Compiled in 86ms
+ ⨯ ./apps/glass-saling/src/components/Header.tsx:46:34
+Parsing ecmascript source code failed
+[0m [90m 44 |[39m       {[90m/* Spacer for fixed header - only visible when header is sticky */[39m}
+ [90m 45 |[39m       {isScrolled [33m&&[39m (
+[31m[1m>[22m[39m[90m 46 |[39m         [33m<[39m[33mdiv[39m className[33m=[39m[32m"h-20"[39m [35m/> {/[39m[33m*[39m [33mHeight[39m matches header height [33m*[39m[33m/[39m}
+ [90m    |[39m                                  [31m[1m^[22m[39m
+ [90m 47 |[39m       )}
+ [90m 48 |[39m       [33m<[39m[33mheader[39m 
+ [90m 49 |[39m         className[33m=[39m{[32m`glass-card transition-all duration-300 ${[39m[0m
+
+Expected '</', got '{'
+
+Import traces:
+  Client Component Browser:
+    ./apps/glass-saling/src/components/Header.tsx [Client Component Browser]
+    ./apps/glass-saling/src/components/layouts/AppLayout.tsx [Client Component Browser]
+    ./apps/glass-saling/src/components/layouts/AppLayout.tsx [Server Component]
+    ./apps/glass-saling/src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./apps/glass-saling/src/components/Header.tsx [Client Component SSR]
+    ./apps/glass-saling/src/components/layouts/AppLayout.tsx [Client Component SSR]
+    ./apps/glass-saling/src/components/layouts/AppLayout.tsx [Server Component]
+    ./apps/glass-saling/src/app/layout.tsx [Server Component]
+
+
+ GET / 500 in 112ms
+ GET /favicon.ico 500 in 53ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 539ms
+ ✓ Compiled /_not-found/page in 107ms
+ GET /get-quotation 404 in 316ms
+ ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+    at ServicesSection (src\components\home\services-section.tsx:50:10)
+  48 |     : repairingResponse.data || [];
+  49 |
+> 50 |   useGSAP(
+     |          ^
+  51 |     () => {
+  52 |       const cards = gsap.utils.toArray(".service-card");
+  53 | {
+  digest: '750999136'
+}
+ GET / 500 in 797ms
+ GET /get-quotation 404 in 651ms
+ GET /get-quotation 404 in 90ms
+ GET /get-quotation 404 in 80ms
+ GET /get-quotation 404 in 517ms
+ GET /get-quotation 404 in 70ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 616ms
+ GET /get-quotation 404 in 74ms
+ GET /favicon.ico 200 in 278ms
+ GET /get-quotation 404 in 116ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 291ms
+ ✓ Compiled /contact-us in 39ms
+ GET /contact-us 200 in 180ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET /contact-us 200 in 333ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 268ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ ✓ Compiled in 97ms
+ ✓ Compiled in 498ms
+ ✓ Compiled /contact-us in 107ms
+ ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+    at ServicesSection (src\components\home\services-section.tsx:50:10)
+  48 |     : repairingResponse.data || [];
+  49 |
+> 50 |   useGSAP(
+     |          ^
+  51 |     () => {
+  52 |       const cards = gsap.utils.toArray(".service-card");
+  53 | {
+  digest: '1422411692'
+}
+ GET / 200 in 795ms
+ GET /contact-us 200 in 818ms
+ GET / 500 in 793ms
+ GET /contact-us 200 in 795ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 589ms
+ GET /favicon.ico 200 in 295ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 287ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 268ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ ✓ Compiled in 86ms
+ ✓ Compiled in 121ms
+ ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+    at ServicesSection (src\components\home\services-section.tsx:50:10)
+  48 |     : repairingResponse.data || [];
+  49 |
+> 50 |   useGSAP(
+     |          ^
+  51 |     () => {
+  52 |       const cards = gsap.utils.toArray(".service-card");
+  53 | {
+  digest: '1422411692'
+}
+ GET / 500 in 569ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 268ms
+ ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+    at ServicesSection (src\components\home\services-section.tsx:50:10)
+  48 |     : repairingResponse.data || [];
+  49 |
+> 50 |   useGSAP(
+     |          ^
+  51 |     () => {
+  52 |       const cards = gsap.utils.toArray(".service-card");
+  53 | {
+  digest: '1422411692'
+}
+ GET / 500 in 174ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762092557/assignment5/niqxrucib6lis1umfnpi.png 404
+ GET / 200 in 64ms
+ ✓ Compiled in 317ms
+ ✓ Compiled in 81ms
+ ✓ Compiled in 86ms
+ ✓ Compiled in 122ms
+ ✓ Compiled in 184ms
+ ✓ Compiled in 110ms
+ ✓ Compiled in 195ms
+ ✓ Compiled in 77ms
+ ✓ Compiled in 177ms
+ ✓ Compiled in 76ms
+ ✓ Compiled in 219ms
+ ⨯ TypeError: Cannot read properties of undefined (reading 'querySelectorAll')
+    at ServicesSection (src\components\home\services-section.tsx:50:10)
+  48 |     : repairingResponse.data || [];
+  49 |
+> 50 |   useGSAP(
+     |          ^
+  51 |     () => {
+  52 |       const cards = gsap.utils.toArray(".service-card");
+  53 | {
+  digest: '1422411692'
+}
+ GET / 500 in 569ms
+ GET /favicon.ico?favicon.2e9b307a.ico 200 in 270ms
+ ✓ Compiled in 100ms
+ ✓ Compiled in 230ms
+ ✓ Compiled in 93ms
+ ✓ Compiled in 107ms
+ ✓ Compiled in 125ms
+ ✓ Compiled in 102ms
+ ✓ Compiled in 220ms
+ ✓ Compiled in 189ms
+ ✓ Compiled in 218ms
+ ✓ Compiled in 478ms
+ ✓ Compiled /about-us in 39ms
+ GET /about-us 200 in 199ms
+ ✓ Compiled /all-categories in 29ms
+ GET /all-categories 200 in 86ms
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762011720/assignment5/febs342nixxabdva0jdv.jpg 404
+ ⨯ upstream image response failed for https://res.cloudinary.com/dagzbqsto/image/upload/v1762011720/assignment5/febs342nixxabdva0jdv.jpg 404
+ ✓ Compiled /gallery in 25ms
+ GET /gallery 200 in 70ms
+ GET /contact-us 200 in 64ms

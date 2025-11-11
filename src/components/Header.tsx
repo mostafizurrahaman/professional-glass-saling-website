@@ -79,7 +79,7 @@ const Header = () => {
                 <div className="h-5 w-5" />
               )}
             </Button>
-            <Link href="/get-quotation">
+            <Link href="/contact-us">
               <Button className="gradient-primary text-white border-0 hover:opacity-90 transition-opacity">
                 Get Free Quote
               </Button>
@@ -120,7 +120,7 @@ const Header = () => {
                   <Moon className="h-5 w-5" />
                 )}
               </Button>
-              <Link href="/get-quotation" className="flex-1">
+              <Link href="/contact-us" className="flex-1">
                 <Button className="w-full gradient-primary text-white border-0">
                   Get Free Quote
                 </Button>
