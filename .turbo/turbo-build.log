@@ -2,3 +2,46 @@
 > glass-saling@0.1.0 build
 > next build --turbopack
 
+   ▲ Next.js 15.5.6 (Turbopack)
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Finished writing to disk in 215ms
+ ✓ Compiled successfully in 6.8s
+   Skipping linting
+   Checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/11) ...
+   Generating static pages (2/11) 
+   Generating static pages (5/11) 
+   Generating static pages (8/11) 
+ ✓ Generating static pages (11/11)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                          Size  First Load JS
+┌ ○ /                             2.68 kB         364 kB
+├ ○ /_not-found                       0 B         321 kB
+├ ○ /about-us                     45.4 kB         366 kB
+├ ○ /all-categories               11.8 kB         383 kB
+├ ƒ /all-categories/[categoryId]    18 kB         400 kB
+├ ○ /book-appointment             25.7 kB         375 kB
+├ ○ /contact-us                   24.8 kB         357 kB
+├ ○ /gallery                       2.7 kB         364 kB
+└ ○ /get-quatation                2.05 kB         351 kB
++ First Load JS shared by all      342 kB
+  ├ chunks/03eec2729a533022.js    60.8 kB
+  ├ chunks/111c2078ff56494a.js    59.2 kB
+  ├ chunks/1e699a6f45b3fbb5.js    13.5 kB
+  ├ chunks/aeeb207eed42837a.js    21.1 kB
+  ├ chunks/c362049c92d03d4c.js    20.6 kB
+  ├ chunks/c88db3cb09cdc35c.js    74.9 kB
+  ├ chunks/d264036c98fe0b6b.js      22 kB
+  └ chunks/fbcb246a63761846.js    17.2 kB
+  ├ chunks/ba772470719ddf6a.css   20.2 kB
+  └ other shared chunks (total)   32.9 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

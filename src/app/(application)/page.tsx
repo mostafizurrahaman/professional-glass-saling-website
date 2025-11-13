@@ -2,15 +2,40 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import dynamic from "next/dynamic";
 
 import {
   HomeHero,
-  TrustSection,
-  ServicesSection,
-  TestimonialsSection,
-  CTASection,
   MapSection,
 } from "@/components/home";
+
+const TrustSection = dynamic(
+  () => import("@/components/home").then((mod) => mod.TrustSection),
+  {
+    ssr: false,
+  }
+);
+
+const ServicesSection = dynamic(
+  () => import("@/components/home").then((mod) => mod.ServicesSection),
+  {
+    ssr: false,
+  }
+);
+
+const TestimonialsSection = dynamic(
+  () => import("@/components/home").then((mod) => mod.TestimonialsSection),
+  {
+    ssr: false,
+  }
+);
+
+const CTASection = dynamic(
+  () => import("@/components/home").then((mod) => mod.CTASection),
+  {
+    ssr: false,
+  }
+);
 
 const Index = () => {
   return (

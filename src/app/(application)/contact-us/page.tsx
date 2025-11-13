@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useForm, Controller, watch } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import {
@@ -98,14 +98,8 @@ const Contact = () => {
         limit: 50,
       });
 
-      let servicesData = [];
-      if (response.success && Array.isArray(response.data)) {
-        servicesData = response.data;
-      } else if (Array.isArray(response.data?.data)) {
-        servicesData = response.data.data;
-      } else if (Array.isArray(response.data)) {
-        servicesData = response.data;
-      }
+      // response.data is already an array of services
+      const servicesData = response.data || [];
 
       const options = {
         data: servicesData
@@ -250,8 +244,8 @@ const Contact = () => {
                 <CardHeader>
                   <CardTitle>Send us a message</CardTitle>
                   <CardDescription>
-                    Fill out the form below and we'll get back to you within 24
-                    hours.
+                    Fill out the form below and we&apos;ll get back to you
+                    within 24 hours.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -576,7 +570,6 @@ const Contact = () => {
                   </Button>
                 </CardContent>
               </Card>
-
             </div>
           </div>
         </div>
